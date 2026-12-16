@@ -61,6 +61,12 @@ $reviews = pmi_reviews_with_photos( array_slice( $reviews, 0, $a['limit'] ) );
 			<p class="pmi-muted"><?php echo esc_html( $a['text'] ); ?></p>
 		</header>
 
+		<?php
+		$pmi_widget = trim( (string) pmi_biz( 'google.widget_shortcode' ) );
+		if ( $pmi_widget && preg_match( '/^\[(\w[\w-]*)/', $pmi_widget, $pmi_tag ) && shortcode_exists( $pmi_tag[1] ) ) :
+			?>
+			<div class="pmi-showcase__widget"><?php echo do_shortcode( $pmi_widget ); // phpcs:ignore ?></div>
+		<?php else : ?>
 		<div class="pmi-carousel" data-carousel>
 			<button type="button" class="pmi-round-btn pmi-carousel__arrow pmi-carousel__arrow--prev" data-prev><?php echo pmi_icon( 'arrow-left' ); // phpcs:ignore ?><span class="screen-reader-text"><?php esc_html_e( 'Previous reviews', 'pme-inner' ); ?></span></button>
 			<div class="pmi-carousel__track" data-track tabindex="0" aria-label="<?php esc_attr_e( 'Customer reviews', 'pme-inner' ); ?>">
@@ -71,6 +77,8 @@ $reviews = pmi_reviews_with_photos( array_slice( $reviews, 0, $a['limit'] ) );
 			<button type="button" class="pmi-round-btn pmi-round-btn--solid pmi-carousel__arrow pmi-carousel__arrow--next" data-next><?php echo pmi_icon( 'arrow' ); // phpcs:ignore ?><span class="screen-reader-text"><?php esc_html_e( 'Next reviews', 'pme-inner' ); ?></span></button>
 			<div class="pmi-carousel__progress" aria-hidden="true"><span data-progress></span></div>
 		</div>
+
+		<?php endif; ?>
 
 		<div class="pmi-showcase__foot pmi-reveal">
 			<?php echo pmi_button( __( 'View all Google reviews', 'pme-inner' ), pmi_biz( 'google.reviews_url' ), 'ghost', 'external', 'pmi-btn--google' ); // phpcs:ignore ?>

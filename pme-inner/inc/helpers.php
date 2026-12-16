@@ -64,6 +64,9 @@ function pmi_e( $key ) {
  * @param string $path Path relative to the uploads folder, e.g. 2025/09/Solar.png.
  */
 function pmi_upload_url( $path ) {
+	if ( 0 === strpos( $path, 'reviews/' ) ) {
+		return PMI_URI . '/assets/' . $path; // Drop-in review photos inside this folder.
+	}
 	$uploads = wp_get_upload_dir();
 	return trailingslashit( $uploads['baseurl'] ) . ltrim( $path, '/' );
 }
@@ -285,13 +288,44 @@ function pmi_reviews_with_photos( $reviews ) {
 	return $reviews;
 }
 
-/** A review's customer photos (supports the older single 'photo' key). */
+/**
+ * File-name prefix for a reviewer's drop-in photos, e.g. "Alesha M." → "alesha-m".
+ */
+function pmi_review_photo_slug( $name ) {
+	return sanitize_title( $name );
+}
+
+/**
+ * A review's customer photos.
+ *
+ * 1. Drop-in files in pme-inner/assets/reviews/ named after the reviewer:
+ *    alesha-m-1.jpg, alesha-m-2.jpg … (jpg, jpeg, png or webp). No code changes needed.
+ * 2. Media Library paths listed in the review's 'photos' (or the older 'photo').
+ */
 function pmi_review_photos( $r ) {
-	$photos = isset( $r['photos'] ) ? (array) $r['photos'] : array();
-	if ( ! empty( $r['photo'] ) ) {
-		array_unshift( $photos, $r['photo'] );
+	static $folder = null;
+	if ( null === $folder ) {
+		$folder = array();
+		foreach ( (array) glob( PMI_DIR . '/assets/reviews/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', GLOB_BRACE ) as $file ) {
+			$folder[] = basename( $file );
+		}
+		natsort( $folder );
 	}
-	return array_values( array_filter( $photos ) );
+
+	$photos = array();
+	$prefix = pmi_review_photo_slug( $r['name'] ) . '-';
+	foreach ( $folder as $file ) {
+		if ( 0 === strpos( strtolower( $file ), $prefix ) && preg_match( '/^\d+\./', substr( $file, strlen( $prefix ) ) ) ) {
+			$photos[] = 'reviews/' . $file;
+		}
+	}
+	if ( ! empty( $r['photo'] ) ) {
+		$photos[] = $r['photo'];
+	}
+	if ( ! empty( $r['photos'] ) ) {
+		$photos = array_merge( $photos, (array) $r['photos'] );
+	}
+	return array_values( array_unique( array_filter( $photos ) ) );
 }
 
 /** Category labels for galleries and reviews. */

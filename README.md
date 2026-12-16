@@ -68,15 +68,28 @@ Each page ends with its own quote form (anchor `#pme-quote`), so the header's "G
 
 ### Customer review photos
 
-The customers have agreed to their photos being used. Save the original files (ask the customer, or save them by hand from the Google listing; don't hot-link Google's copies). Upload them in *Media → Add New*, then add the paths to the review's `photos`:
+Every review card leads with a photo. There are two ways to show the customers' own Google review photos:
 
-```php
-'photos' => array( '2026/12/alesha-m-1.jpg', '2026/12/alesha-m-2.jpg' ),
+**1. Drop-in folder (no code).** The customers have agreed, so save each original photo (from the customer, or by hand from your Google listing; don't hot-link Google's copies). Then put it in `pme-inner/assets/reviews/`, named after the reviewer:
+
+```
+alesha-m-1.jpg   alesha-m-2.jpg   corey-1.jpg ... corey-4.jpg
 ```
 
-The first photo leads the review card (labelled "Customer photo"); the rest open in the lightbox. Until then, cards show a genuine PME job photo of the same type of work, labelled "PME installation". `google_photos` on each review records how many photos that customer posted on Google (28 reviews, 46 photos, checked 17 December 2026).
+- `assets/reviews/README.txt` lists the exact file names for all 28 Google reviews that have photos (46 photos).
+- Each photo appears straight away on that customer's card, labelled "Customer photo". Those cards move to the front of the carousel, and the photos join the gallery on `/reviews/`.
+- Extra photos open in the lightbox.
+- Media Library paths in a review's `photos` field also work.
 
-The *Widgets for Google Reviews* plugin (Trustindex), which is already installed, now advertises review photos in its widgets. That could pull the photos automatically. Check which plan includes them.
+Until a review has its own photo, its card shows a genuine PME job photo of the same type of work, labelled "PME installation".
+
+**2. Trustindex widget (automatic, paid).** The *Widgets for Google Reviews* plugin is installed, but it's on the free plan: 10 reviews and no photos. Its Business plan shows Google review photos and adds new reviews automatically. If you upgrade, put the widget's shortcode in `pme-inner/inc/data/business.php`:
+
+```php
+'widget_shortcode' => '[trustindex data-widget-id="YOUR-ID"]',
+```
+
+The review section then shows that widget under the same heading and Google rating. Leave it empty to keep the built-in cards.
 
 ## Please check before going live
 

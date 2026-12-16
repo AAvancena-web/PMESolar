@@ -50,6 +50,10 @@ return array(
 		'profile_url'   => 'https://maps.app.goo.gl/ejL9MBRqX6f2Xiq96',
 		'reviews_url'   => 'https://www.google.com/maps/place/Power+Motive+Electrical%2F+PME+Solar/',
 		'write_url'     => 'https://maps.app.goo.gl/ejL9MBRqX6f2Xiq96',
+		// Optional: a review widget shortcode to show instead of the built-in review cards,
+		// e.g. a Trustindex Business widget that displays customers' Google photos.
+		// Leave empty to use the built-in cards (with photos from assets/reviews/).
+		'widget_shortcode' => '',
 	),
 
 	'social' => array(
