@@ -19,6 +19,9 @@ $a = wp_parse_args(
 		'id'      => 'pme-quote',
 	)
 );
+if ( 'pme-quote' === $a['id'] && ! empty( $GLOBALS['pmi_hero_has_form'] ) ) {
+	$a['id'] = 'pmi-quote'; // The banner form already uses #pme-quote.
+}
 ?>
 <section class="pmi-section pmi-quote" id="<?php echo esc_attr( $a['id'] ); ?>">
 	<div class="pmi-container">

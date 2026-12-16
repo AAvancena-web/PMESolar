@@ -24,10 +24,21 @@ $a = wp_parse_args(
 		'crumbs'    => array(),
 		'rating'    => true,
 		'size'      => 'lg',
+		'form'      => 'quote', // Contact Form 7 key from business.php, or false for no banner form.
 	)
 );
+
+// The banner form takes the #pme-quote anchor (as on the homepage), so the header's
+// "Get a Free Quote" button scrolls to it. The bottom quote section then uses another id.
+$pmi_hero_form = $a['form'] && (int) pmi_biz( 'forms.' . $a['form'] );
+if ( $pmi_hero_form ) {
+	$GLOBALS['pmi_hero_has_form'] = true;
+	if ( isset( $a['primary']['url'] ) && '#pme-quote' === $a['primary']['url'] ) {
+		$a['primary'] = false; // The form is right there, so the extra quote button only adds noise.
+	}
+}
 ?>
-<section class="pmi-hero pmi-hero--<?php echo esc_attr( $a['size'] ); ?>">
+<section class="pmi-hero pmi-hero--<?php echo esc_attr( $a['size'] ); ?><?php echo $pmi_hero_form ? ' pmi-hero--form' : ''; ?>">
 	<div class="pmi-hero__media">
 		<?php echo pmi_img( $a['img'], $a['alt'], array( 'size' => 'full', 'eager' => true, 'sizes' => '100vw' ) ); // phpcs:ignore ?>
 	</div>
@@ -43,6 +54,8 @@ $a = wp_parse_args(
 			</nav>
 		<?php endif; ?>
 
+		<div class="pmi-hero__grid">
+		<div class="pmi-hero__main">
 		<div class="pmi-hero__content">
 			<?php if ( $a['rating'] ) : ?>
 				<a class="pmi-hero__rating" href="<?php echo esc_url( home_url( '/reviews/' ) ); ?>">
@@ -76,5 +89,18 @@ $a = wp_parse_args(
 				<?php endforeach; ?>
 			</ul>
 		<?php endif; ?>
+		</div>
+
+		<?php if ( $pmi_hero_form ) : ?>
+			<?php /* Same markup and classes as the homepage banner form (PME Solar Homepage Redesign plugin). */ ?>
+			<div class="pme-form-card pme-form pmi-hero__form" id="pme-quote">
+				<span class="pme-form-card__tag"><i></i><?php esc_html_e( 'Free, No Obligation', 'pme-inner' ); ?></span>
+				<h2 class="pme-form-card__title"><?php esc_html_e( 'Get Your Free Quote', 'pme-inner' ); ?></h2>
+				<p class="pme-form-card__sub"><?php esc_html_e( 'Tell us a little about your property and our team will prepare a tailored, transparent quote.', 'pme-inner' ); ?></p>
+				<?php pmi_form( $a['form'] ); ?>
+				<p class="pme-form-card__note"><?php echo pmi_icon( 'shield' ); // phpcs:ignore ?><?php esc_html_e( 'Your details are safe with us. No spam, ever.', 'pme-inner' ); ?></p>
+			</div>
+		<?php endif; ?>
+		</div>
 	</div>
 </section>

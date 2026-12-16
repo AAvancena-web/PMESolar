@@ -166,6 +166,20 @@ html { scroll-behavior: smooth; scroll-padding-top: 110px; }
 .pmi-hero__inner { display: flex; flex-direction: column; justify-content: flex-end; padding-top: 64px; padding-bottom: 72px; min-height: min(640px, 78vh); }
 .pmi-hero--md .pmi-hero__inner { min-height: 440px; padding-bottom: 60px; }
 .pmi-hero__content { max-width: 760px; }
+
+/* Banner form: content left, the homepage's form card right. */
+.pmi-hero__grid { display: contents; }
+.pmi-hero--form .pmi-hero__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(40px, 5vw, 96px); align-items: center; }
+.pmi-hero--form .pmi-hero__inner { justify-content: flex-start; min-height: 0; padding-bottom: 72px; }
+.pmi-hero--form .pmi-crumbs { margin-bottom: 0; }
+.pmi-hero--form .pmi-hero__chips { margin-top: 32px; }
+.pmi-hero--form .pmi-hero__media::after { background: linear-gradient(90deg, rgba(6,14,27,.92) 0%, rgba(6,14,27,.78) 50%, rgba(6,14,27,.55) 100%); }
+.pmi-hero__form { scroll-margin-top: 120px; color: var(--body); }
+.pmi-hero__form .pme-form-card__title { margin-top: 0; }
+@media (max-width: 1100px) {
+	.pmi-hero--form .pmi-hero__grid { grid-template-columns: 1fr; }
+	.pmi-hero--form .pmi-hero__content { max-width: none; }
+}
 .pmi-hero__title { color: var(--white); margin-bottom: 20px; }
 .pmi-hero--md .pmi-hero__title { font-size: clamp(2rem, 4vw, 3.25rem); }
 .pmi-hero__lead { font-size: clamp(1.05rem, 1.4vw, 1.2rem); color: rgba(255,255,255,.85); max-width: 60ch; margin-bottom: 32px; }
