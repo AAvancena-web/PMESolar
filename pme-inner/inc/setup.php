@@ -191,7 +191,30 @@ add_filter(
 );
 
 /**
- * Site-wide: widen the plugin's containers to 1880px on large screens
+ * Site-wide CSS tweaks to the plugin's header, top bar and containers (every page, homepage included).
+ */
+function pmi_site_css() {
+	return <<<'CSS'
+/* Containers: 1880px on large screens (1440px on desktops and laptops). */
+@media (min-width: 1920px) { .pme-container { max-width: 1880px; } }
+
+/* Header menu: centred between the logo and the buttons, with larger text where there is room.
+   Between 1600px and 1699px the menu already fills the space, so the original layout is kept there. */
+@media (min-width: 1366px) and (max-width: 1599px), (min-width: 1700px) {
+	.pme-header__inner .pme-nav { flex: 1 1 auto; min-width: 0; margin-left: 0; display: flex; justify-content: center; }
+	.pme-header__inner .pme-nav > ul { gap: 2px; }
+}
+@media (min-width: 1366px) and (max-width: 1599px) { .pme-nav > ul > li > a { font-size: 15px; padding-left: 9px; padding-right: 9px; } }
+@media (min-width: 1700px) and (max-width: 1919px) { .pme-nav > ul > li > a { font-size: 16px; padding-left: 12px; padding-right: 12px; } }
+@media (min-width: 1920px) { .pme-nav > ul > li > a { font-size: 16.5px; padding-left: 14px; padding-right: 14px; } }
+
+/* Top bar text in white. */
+.pme-topbar, .pme-topbar__item, a.pme-topbar__item, .pme-topbar__social a { color: #fff; }
+CSS;
+}
+
+/**
+ * Site-wide: add the CSS above after the plugin's stylesheet. Widens the plugin's containers to 1880px on large screens
  * (they are already 1440px on desktops and laptops).
  */
 add_action(
@@ -199,7 +222,7 @@ add_action(
 	function () {
 		foreach ( array( 'pme-home', 'pmi-inner' ) as $handle ) {
 			if ( wp_style_is( $handle, 'enqueued' ) ) {
-				wp_add_inline_style( $handle, '@media (min-width:1920px){.pme-container{max-width:1880px}}' );
+				wp_add_inline_style( $handle, pmi_site_css() );
 				return;
 			}
 		}
