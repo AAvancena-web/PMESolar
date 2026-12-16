@@ -1,0 +1,243 @@
+<?php
+/**
+ * Page templates, page shell, assets.
+ *
+ * @package PME_Inner
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Templates offered in the page editor's "Template" dropdown.
+ * Key = value stored in _wp_page_template; file = in templates/.
+ */
+function pmi_templates() {
+	return array(
+		'pmi-about.php'    => array( 'label' => __( 'PME Inner: About', 'pme-inner' ), 'file' => 'about.php' ),
+		'pmi-contact.php'  => array( 'label' => __( 'PME Inner: Contact', 'pme-inner' ), 'file' => 'contact.php' ),
+		'pmi-service.php'  => array( 'label' => __( 'PME Inner: Service landing page', 'pme-inner' ), 'file' => 'service.php' ),
+		'pmi-reviews.php'  => array( 'label' => __( 'PME Inner: Customer reviews', 'pme-inner' ), 'file' => 'reviews.php' ),
+		'pmi-work.php'     => array( 'label' => __( 'PME Inner: Our work (portfolio)', 'pme-inner' ), 'file' => 'work.php' ),
+		'pmi-standard.php' => array( 'label' => __( 'PME Inner: Standard page (keeps existing content)', 'pme-inner' ), 'file' => 'standard.php' ),
+	);
+}
+
+add_filter(
+	'theme_page_templates',
+	function ( $templates ) {
+		foreach ( pmi_templates() as $key => $t ) {
+			$templates[ $key ] = $t['label'];
+		}
+		return $templates;
+	}
+);
+
+/** Template key of the current request, or ''. */
+function pmi_current_template() {
+	static $key = null;
+	if ( null !== $key ) {
+		return $key;
+	}
+	$key = '';
+	if ( is_singular( 'page' ) ) {
+		$slug = get_page_template_slug( get_queried_object_id() );
+		if ( isset( pmi_templates()[ $slug ] ) ) {
+			$key = $slug;
+		}
+	}
+	return $key;
+}
+
+/** Service template on a page without its own service content falls back to Standard. */
+function pmi_uses_standard_fallback() {
+	if ( 'pmi-service.php' !== pmi_current_template() ) {
+		return false;
+	}
+	return ! isset( pmi_data( 'services' )[ get_post_field( 'post_name', get_queried_object_id() ) ] );
+}
+
+/** Is this request one of our templates? */
+function pmi_is_inner() {
+	return '' !== pmi_current_template();
+}
+
+add_filter(
+	'template_include',
+	function ( $template ) {
+		$key = pmi_current_template();
+		if ( $key ) {
+			$file = PMI_DIR . '/templates/' . pmi_templates()[ $key ]['file'];
+			if ( file_exists( $file ) ) {
+				return $file;
+			}
+		}
+		return $template;
+	},
+	100 // After the homepage plugin (99).
+);
+
+/**
+ * Page shell. The PME homepage plugin prints its global header on
+ * wp_body_open and its footer on wp_footer, so the templates only need a
+ * clean document around their content.
+ *
+ * Note: the main element is deliberately NOT #content: the plugin restyles
+ * everything inside #content for the old WPBakery pages. An empty #content
+ * anchor is kept so the plugin's "Skip to content" link still works.
+ */
+function pmi_shell_open() {
+	?><!doctype html>
+<html <?php language_attributes(); ?>>
+<head>
+<meta charset="<?php bloginfo( 'charset' ); ?>">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<?php wp_head(); ?>
+</head>
+<body <?php body_class( 'pmi-page' ); ?>>
+<?php wp_body_open(); ?>
+<?php
+	if ( ! function_exists( 'pme_use_global_layout' ) || ! pme_use_global_layout() ) {
+		// Plugin missing or its global layout switched off: show a simple bar so the page is still usable.
+		pmi_part( 'fallback-header' );
+	}
+	?>
+<?php if ( 'pmi-standard.php' !== pmi_current_template() && ! pmi_uses_standard_fallback() ) : ?><div id="content" class="pmi-skip-target" tabindex="-1"></div><?php endif; ?>
+<main id="pmi-main" class="pmi">
+	<?php
+}
+
+/** Close the page shell. */
+function pmi_shell_close() {
+	?>
+</main>
+<div class="pmi-lightbox" data-lightbox hidden role="dialog" aria-modal="true" aria-label="<?php esc_attr_e( 'Image viewer', 'pme-inner' ); ?>">
+	<button class="pmi-lightbox__close" type="button" data-lb-close><?php echo pmi_icon( 'close' ); // phpcs:ignore ?><span class="screen-reader-text"><?php esc_html_e( 'Close', 'pme-inner' ); ?></span></button>
+	<button class="pmi-lightbox__nav pmi-lightbox__nav--prev" type="button" data-lb-prev><?php echo pmi_icon( 'arrow-left' ); // phpcs:ignore ?><span class="screen-reader-text"><?php esc_html_e( 'Previous image', 'pme-inner' ); ?></span></button>
+	<figure class="pmi-lightbox__figure">
+		<img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" data-lb-img>
+		<figcaption data-lb-caption></figcaption>
+	</figure>
+	<button class="pmi-lightbox__nav pmi-lightbox__nav--next" type="button" data-lb-next><?php echo pmi_icon( 'arrow' ); // phpcs:ignore ?><span class="screen-reader-text"><?php esc_html_e( 'Next image', 'pme-inner' ); ?></span></button>
+</div>
+<?php wp_footer(); ?>
+</body>
+</html>
+	<?php
+}
+
+/**
+ * Assets on our templates. The old theme and WPBakery stylesheets are switched
+ * off here (as the homepage plugin does on the homepage), because these pages
+ * don't use them. All other pages are untouched.
+ */
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		if ( ! pmi_is_inner() ) {
+			return;
+		}
+		wp_enqueue_style( 'pmi-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap', array(), null );
+		wp_enqueue_style( 'pmi-inner', PMI_URI . '/assets/css/pmi.css', array(), PMI_VERSION );
+		wp_enqueue_script( 'pmi-inner', PMI_URI . '/assets/js/pmi.js', array(), PMI_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
+	},
+	20
+);
+
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		if ( ! pmi_is_inner() || ! apply_filters( 'pmi_dequeue_theme_styles', true ) ) {
+			return;
+		}
+		$styles    = wp_styles();
+		$theme_dir = content_url( 'themes/' );
+		$blocked   = array( 'js_composer_front', 'js_composer_custom_css', 'wp-block-library-theme', 'chld_thm_cfg_child' );
+		// Standard pages show existing WPBakery content, so keep its grid styles there.
+		if ( 'pmi-standard.php' === pmi_current_template() || pmi_uses_standard_fallback() ) {
+			$blocked = array_diff( $blocked, array( 'js_composer_front', 'js_composer_custom_css' ) );
+		}
+		foreach ( (array) $styles->queue as $handle ) {
+			if ( 0 === strpos( $handle, 'pmi-' ) || 0 === strpos( $handle, 'pme-' ) ) {
+				continue;
+			}
+			$src = isset( $styles->registered[ $handle ] ) ? (string) $styles->registered[ $handle ]->src : '';
+			if ( in_array( $handle, $blocked, true ) || ( $src && false !== strpos( $src, $theme_dir ) ) ) {
+				wp_dequeue_style( $handle );
+			}
+		}
+	},
+	1000
+);
+
+/** Our pages end with their own quote form and FAQs, so skip the plugin's pre-footer blocks there. */
+add_filter(
+	'pme_prefooter_sections',
+	function ( $sections ) {
+		return pmi_is_inner() ? array() : $sections;
+	},
+	20
+);
+
+add_filter(
+	'body_class',
+	function ( $classes ) {
+		if ( pmi_is_inner() ) {
+			$classes[] = 'pmi-template-' . sanitize_html_class( str_replace( array( 'pmi-', '.php' ), '', pmi_current_template() ) );
+			$classes   = array_diff( $classes, array( 'pme-has-banner-form' ) );
+		}
+		return $classes;
+	},
+	20
+);
+
+/**
+ * Site-wide: widen the plugin's containers to 1880px on large screens
+ * (they are already 1440px on desktops and laptops).
+ */
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		foreach ( array( 'pme-home', 'pmi-inner' ) as $handle ) {
+			if ( wp_style_is( $handle, 'enqueued' ) ) {
+				wp_add_inline_style( $handle, '@media (min-width:1920px){.pme-container{max-width:1880px}}' );
+				return;
+			}
+		}
+	},
+	1001
+);
+
+/** /projects/ → /our-work/ (only when /projects/ doesn't exist). */
+add_action(
+	'template_redirect',
+	function () {
+		if ( ! is_404() ) {
+			return;
+		}
+		$path = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '', PHP_URL_PATH ), '/' );
+		if ( 'projects' === $path && get_page_by_path( 'our-work' ) ) {
+			wp_safe_redirect( home_url( '/our-work/' ), 301 );
+			exit;
+		}
+	}
+);
+
+/**
+ * Meta descriptions for our templates when no SEO plugin provides one.
+ * (Yoast is active on the live site, so this normally does nothing.)
+ */
+add_action(
+	'wp_head',
+	function () {
+		if ( ! pmi_is_inner() || defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) ) {
+			return;
+		}
+		$slug     = get_post_field( 'post_name', get_queried_object_id() );
+		$services = pmi_data( 'services' );
+		$desc     = isset( $services[ $slug ] ) ? $services[ $slug ]['lead'] : ( has_excerpt() ? get_the_excerpt() : '' );
+		if ( $desc ) {
+			printf( '<meta name="description" content="%s">' . "\n", esc_attr( wp_strip_all_tags( $desc ) ) );
+		}
+	},
+	2
+);
