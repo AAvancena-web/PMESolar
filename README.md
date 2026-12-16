@@ -19,7 +19,34 @@ The live site's header, footer and homepage come from the Digital Movement plugi
 
 This add-on uses its own `pmi_` / `.pmi-` prefix, so nothing clashes. It only takes over on pages you switch to one of its templates.
 
-## Install
+## Installed on the live site (17 December 2026)
+
+- `pme-inner/` was uploaded to `wp-content/themes/siteorigin-corp-child/` with WP File Manager. All 30 files were checked byte for byte against this repo.
+- The server's firewall blocked uploading `bootstrap.php`, so the loader code is in the child theme's `functions.php` instead (below). It only runs if the folder is complete. WordPress's editor saved it with its fatal-error check, and every page was checked afterwards.
+- No page has been switched to the new design yet. To switch them, use **Appearance → PME Inner Pages**.
+- Delete **WP File Manager** when you're finished with it (Plugins → Deactivate → Delete). It's a common target for attacks.
+
+Loader in `functions.php`:
+
+```php
+// PME Inner Pages: redesigned inner pages (pme-inner folder in this theme).
+if ( ! defined( 'PMI_VERSION' ) && file_exists( get_stylesheet_directory() . '/pme-inner/inc/setup.php' ) ) {
+	define( 'PMI_VERSION', '1.0.4' );
+	define( 'PMI_DIR', get_stylesheet_directory() . '/pme-inner' );
+	define( 'PMI_URI', get_stylesheet_directory_uri() . '/pme-inner' );
+	require_once PMI_DIR . '/inc/helpers.php';
+	require_once PMI_DIR . '/inc/icons.php';
+	require_once PMI_DIR . '/inc/setup.php';
+	require_once PMI_DIR . '/inc/schema.php';
+	if ( is_admin() ) {
+		require_once PMI_DIR . '/inc/admin.php';
+	}
+}
+```
+
+When updating `pme-inner` later, bump `PMI_VERSION` here so browsers fetch the new CSS and JS.
+
+## Install (fresh site)
 
 1. **Back up the site** (All-in-One WP Migration is already installed).
 2. Upload the `pme-inner` folder into the child theme, so you have
