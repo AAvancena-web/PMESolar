@@ -212,6 +212,82 @@ function pme_projects( $category = '', $limit = 0 ) {
 	return $limit ? array_slice( $items, 0, $limit ) : $items;
 }
 
+/**
+ * Give each review a photo for the review carousel.
+ *
+ * A customer-approved photo (the review's own 'photo') is always used first.
+ * Otherwise the review is paired with a genuine PME job photo of the same kind
+ * of work, rotating so photos don't repeat side by side. Cards label which is which.
+ *
+ * @param array $reviews Reviews.
+ * @return array Reviews with a 'card_photo' key: [img, alt, label, customer].
+ */
+function pme_reviews_with_photos( $reviews ) {
+	$labels = pme_category_labels();
+	$used   = array();
+	$map    = array(
+		'ev'         => 'ev',
+		'battery'    => 'battery',
+		'hotwater'   => 'solar',
+		'inverter'   => 'solar',
+		'repair'     => 'electrical',
+		'electrical' => 'electrical',
+		'solar'      => 'solar',
+	);
+	$order  = array( 'ev', 'battery', 'hotwater', 'inverter', 'electrical', 'repair', 'solar' );
+
+	foreach ( $reviews as &$r ) {
+		$own = pme_review_photos( $r );
+		if ( $own ) {
+			$r['card_photo'] = array(
+				'img'      => $own[0],
+				'alt'      => sprintf( /* translators: %s customer */ __( 'Installation photo shared by %s', 'pme-solar' ), $r['name'] ),
+				'label'    => __( 'Customer photo', 'pme-solar' ),
+				'customer' => true,
+			);
+			continue;
+		}
+		// Most specific service first (an EV or battery job before generic solar).
+		$cat = 'solar';
+		foreach ( $order as $key ) {
+			if ( in_array( $key, $r['services'], true ) ) {
+				$cat = $map[ $key ];
+				break;
+			}
+		}
+		$pool = pme_projects( $cat );
+		if ( ! $pool ) {
+			$pool = pme_projects();
+		}
+		// Least-used photo in the pool.
+		usort(
+			$pool,
+			function ( $a, $b ) use ( $used ) {
+				return ( isset( $used[ $a['img'] ] ) ? $used[ $a['img'] ] : 0 ) - ( isset( $used[ $b['img'] ] ) ? $used[ $b['img'] ] : 0 );
+			}
+		);
+		$pick                  = $pool[0];
+		$used[ $pick['img'] ]  = ( isset( $used[ $pick['img'] ] ) ? $used[ $pick['img'] ] : 0 ) + 1;
+		$r['card_photo']       = array(
+			'img'      => $pick['img'],
+			'alt'      => $pick['title'],
+			'label'    => sprintf( /* translators: %s category */ __( 'PME installation · %s', 'pme-solar' ), isset( $labels[ $pick['category'] ] ) ? $labels[ $pick['category'] ] : '' ),
+			'customer' => false,
+		);
+	}
+	unset( $r );
+	return $reviews;
+}
+
+/** A review's customer photos (supports the older single 'photo' key). */
+function pme_review_photos( $r ) {
+	$photos = isset( $r['photos'] ) ? (array) $r['photos'] : array();
+	if ( ! empty( $r['photo'] ) ) {
+		array_unshift( $photos, $r['photo'] );
+	}
+	return array_values( array_filter( $photos ) );
+}
+
 /** Category labels for galleries and reviews. */
 function pme_category_labels() {
 	return array(

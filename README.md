@@ -29,7 +29,7 @@ The theme stands on its own and doesn't need the parent theme. It keeps every ex
 | What | File |
 |---|---|
 | Business details: phone, email, address, hours, licence, Google rating and count, form IDs, homepage stats | `inc/data/business.php` |
-| Google reviews shown on the site | `inc/data/reviews.php` |
+| Google reviews shown on the site (57, incl. photo slots) | `inc/data/reviews.php` |
 | Portfolio and gallery photos | `inc/data/projects.php` |
 | Service page content: copy, benefits, process, FAQs | `inc/data/services.php` |
 | Navigation and mega menu | `inc/data/nav.php` |
@@ -55,10 +55,43 @@ Each data file explains in its header how to add or edit entries.
 The reviews are **copied manually** from the public Google Business Profile. Nothing is scraped and no Google API is used. Google's Places API only returns a handful of reviews and doesn't reliably include review photos, and its terms limit how that content can be shown.
 
 - **Rating and count** (5.0 from 129 reviews, checked 17 December 2026) are in `inc/data/business.php`. You can also update them in the Customizer. Please update them every month or two.
-- **Reviews** in `inc/data/reviews.php` are in the customers' own words. Names are shortened to first name + last initial. Long reviews are shortened with "…", and the full text is on Google. Dates are approximate (month/year) because Google only shows "2 months ago".
-- **Customer photos**: Google review photos belong to the customers who took them. If a customer has posted good installation photos, ask them for permission (a quick text or email is enough), upload the photo, then either:
-  - add it to `inc/data/projects.php` with `'source' => 'customer'` and a `'credit'`, or
-  - add `'photo' => '2026/12/file.jpg'` to their review in `inc/data/reviews.php`. It then shows inside their review card and opens in the lightbox.
+- **Reviews** in `inc/data/reviews.php` (57 of the 129) are in the customers' own words. Names are shortened to first name + last initial. Long reviews are shortened with "…", and the full text is on Google. Dates are approximate (month/year) because Google only shows "2 months ago".
+- **Customer photos**: the customers have agreed to their photos being used. Every review card leads with a photo. Until a customer's own photo is added, the card shows a genuine PME job photo of the same type of work, labelled "PME installation". Once you add theirs, it's labelled "Customer photo", moves to the front of the carousel, and also appears in the photo gallery on `/reviews/`.
+
+  To add them: save the original files (ask the customer, or save them by hand from the Google listing; please don't hot-link Google's copies). Upload them in *Media → Add New*, then list the paths in that review's `photos` in `inc/data/reviews.php`, e.g. `'photos' => array( '2026/12/alesha-m-1.jpg', '2026/12/alesha-m-2.jpg' )`. The first photo shows on the card; the rest open in the lightbox.
+
+  **Photo checklist.** These 28 Google reviews have photos (46 in total, checked 17 December 2026). Each already has an empty `photos` slot:
+
+  | Review (as shown on site) | Date | Photos on Google |
+  |---|---|---|
+  | Rick C. | 2026-12 | 1 |
+  | Alesha M. | 2026-12 | 2 |
+  | Mandy R. | 2026-12 | 3 |
+  | Caoimhe Y. | 2026-11 | 1 |
+  | Dave J. | 2026-11 | 2 |
+  | Stor M. | 2026-11 | 1 |
+  | Matt | 2026-10 | 1 |
+  | Michael B. | 2026-10 | 2 |
+  | Benjamin P. | 2026-09 | 2 |
+  | MrChits77 | 2026-08 | 1 |
+  | Jaano K. | 2026-07 | 1 |
+  | Caleb I. | 2026-06 | 1 |
+  | Ashleigh S. | 2026-05 | 2 |
+  | Garth T. | 2026-05 | 2 |
+  | Gavin L. | 2026-04 | 1 |
+  | Julian B. | 2026-03 | 1 |
+  | Tony D. | 2026-02 | 3 |
+  | Corey | 2026-02 | 4 |
+  | Tom | 2025 | 1 |
+  | Charlene K. | 2025 | 2 |
+  | Sayanta J. | 2025 | 1 |
+  | Nathan S. | 2025 | 1 |
+  | David S. | 2025 | 2 |
+  | Gilmore College Associate Principal | 2025 | 1 |
+  | James D. | 2025 | 2 |
+  | Clare P. | 2025 | 2 |
+  | Jason B. | 2025 | 2 |
+  | Katie N. | 2024 | 1 |
 
 No review or rating structured data is output. Google doesn't show star snippets for reviews a business publishes about itself, so the markup would add nothing.
 
@@ -78,6 +111,7 @@ These are carried over from the current site or Google. I couldn't verify them:
 
 ## Development notes
 
+- Layout width: 1440px on desktops and laptops, 1880px on screens 1920px and wider.
 - PHP 7.4+ and WordPress 6.3+. Tested locally on WordPress 6.9.9 with Contact Form 7 6.2, at 1440px and 390px wide.
 - Images go through `pme_img()`. It uses the Media Library attachment when one exists, so you get `srcset`, sizes and lazy loading.
 - Fonts: Montserrat (headings) and Inter (body) from Google Fonts, as on the current site.

@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PME_VERSION', '2.0.1' );
+define( 'PME_VERSION', '2.1.0' );
 define( 'PME_DIR', get_template_directory() );
 define( 'PME_URI', get_template_directory_uri() );
 

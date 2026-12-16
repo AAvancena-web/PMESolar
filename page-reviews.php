@@ -100,9 +100,35 @@ pme_part(
 				<p class="pme-eyebrow"><?php esc_html_e( 'Photo gallery', 'pme-solar' ); ?></p>
 				<h2 class="pme-h2"><?php esc_html_e( 'The work behind the reviews', 'pme-solar' ); ?></h2>
 			</div>
-			<p class="pme-muted"><?php esc_html_e( 'Installations completed by the PME team. Tap any photo to see it larger.', 'pme-solar' ); ?></p>
+			<p class="pme-muted"><?php esc_html_e( 'Photos shared by our customers alongside installations completed by the PME team. Tap any photo to see it larger.', 'pme-solar' ); ?></p>
 		</div>
-		<?php pme_part( 'gallery', array( 'filter' => true, 'layout' => 'masonry', 'id' => 'photos' ) ); ?>
+		<?php
+		// Customer photos from reviews first, then PME's own job photos.
+		$main_cat = array( 'ev' => 'ev', 'battery' => 'battery', 'electrical' => 'electrical', 'repair' => 'electrical', 'inverter' => 'solar', 'hotwater' => 'solar', 'solar' => 'solar' );
+		$customer = array();
+		foreach ( $all as $r ) {
+			$cat = 'solar';
+			foreach ( $main_cat as $k => $v ) {
+				if ( in_array( $k, $r['services'], true ) ) {
+					$cat = $v;
+					break;
+				}
+			}
+			foreach ( pme_review_photos( $r ) as $img ) {
+				$customer[] = array(
+					'img'      => $img,
+					'title'    => sprintf( /* translators: %s name */ __( 'Photo from %s’s review', 'pme-solar' ), $r['name'] ),
+					'category' => $cat,
+					'tags'     => array(),
+					'location' => '',
+					'text'     => '',
+					'source'   => 'customer',
+					'credit'   => sprintf( /* translators: %s name */ __( 'Photo: %s', 'pme-solar' ), $r['name'] ),
+				);
+			}
+		}
+		pme_part( 'gallery', array( 'items' => array_merge( $customer, pme_projects() ), 'filter' => true, 'layout' => 'masonry', 'id' => 'photos' ) );
+		?>
 	</div>
 </section>
 
