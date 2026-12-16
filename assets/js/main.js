@@ -192,8 +192,9 @@
 			cap.textContent = el.getAttribute('data-lb-caption') || '';
 		};
 		var openLb = function (el) {
-			var scope = el.closest('[data-gallery]') || el.closest('[data-review-grid]') || doc;
-			list = $$('[data-lb-src]', scope).filter(function (x) { var li = x.closest('.is-hidden'); return !li; });
+			var review = el.closest('.pme-review');
+			var scope = (review && review.querySelectorAll('[data-lb-src]').length > 1) ? review : (el.closest('[data-gallery]') || doc);
+			list = $$('[data-lb-src]', scope).filter(function (x) { return !x.closest('.is-hidden'); });
 			last = el;
 			show(list.indexOf(el));
 			lb.hidden = false;
