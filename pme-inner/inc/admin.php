@@ -37,7 +37,11 @@ add_action(
 	'admin_menu',
 	function () {
 		add_theme_page( __( 'PME Inner Pages', 'pme-inner' ), __( 'PME Inner Pages', 'pme-inner' ), 'edit_pages', 'pmi-pages', 'pmi_admin_screen' );
-	}
+		// Hidden from the Appearance menu. The screen still opens at
+		// wp-admin/themes.php?page=pmi-pages (to switch or revert pages).
+		remove_submenu_page( 'themes.php', 'pmi-pages' );
+	},
+	99
 );
 
 /** Switch one page to a template, remembering the old one. */
