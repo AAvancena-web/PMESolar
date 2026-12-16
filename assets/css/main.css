@@ -671,7 +671,7 @@ a.pme-service:hover .pme-service__more .pme-icon { transform: translateX(4px); }
 .pme-form .wpcf7 form { display: grid; gap: 12px; }
 .pme-form .wpcf7 p { margin: 0; }
 .pme-form .wpcf7 fieldset.hidden-fields-container, .pme-form .wpcf7 .hidden-fields-container { display: none; border: 0; margin: 0; padding: 0; }
-.pme-form .wpcf7 [aria-hidden="true"][class*="wpcf7-response-output"]:empty { display: none; }
+.pme-form .wpcf7 form.init .wpcf7-response-output, .pme-form .wpcf7 form.resetting .wpcf7-response-output, .pme-form .wpcf7 form.submitting .wpcf7-response-output { display: none; }
 .pme-form .wpcf7 br { display: none; }
 .pme-form .wpcf7-form-control-wrap { display: block; }
 .pme-form input[type="text"], .pme-form input[type="email"], .pme-form input[type="tel"], .pme-form input[type="number"],
