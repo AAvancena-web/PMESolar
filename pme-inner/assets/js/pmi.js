@@ -1,92 +1,15 @@
 /**
- * PME Solar front-end behaviour. No dependencies.
+ * PME Inner Pages: review carousel, filters, lightbox and reveal animations.
+ * The header, menu and footer behaviour comes from the PME Homepage plugin.
  */
 (function () {
 	'use strict';
 
 	var doc = document;
-	doc.documentElement.classList.add('pme-js');
-	doc.body && doc.body.classList.add('pme-js');
+	doc.documentElement.classList.add('pmi-js');
 
 	var $ = function (sel, ctx) { return (ctx || doc).querySelector(sel); };
 	var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || doc).querySelectorAll(sel)); };
-
-	/* ---------- Sticky header ---------- */
-	var header = $('[data-header]');
-	if (header) {
-		var stuck = false;
-		var onScroll = function () {
-			var should = window.scrollY > 220;
-			if (should !== stuck) {
-				stuck = should;
-				header.classList.toggle('is-stuck', stuck);
-			}
-		};
-		window.addEventListener('scroll', onScroll, { passive: true });
-		onScroll();
-	}
-
-	/* ---------- Mega menu ---------- */
-	$$('.pme-nav__item--mega').forEach(function (item) {
-		var btn = $('.pme-nav__link', item);
-		var timer;
-		var open = function () { clearTimeout(timer); item.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); };
-		var close = function () { item.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); };
-		btn.addEventListener('click', function () { item.classList.contains('is-open') ? close() : open(); });
-		if (window.matchMedia('(hover: hover)').matches) {
-			item.addEventListener('mouseenter', open);
-			item.addEventListener('mouseleave', function () { timer = setTimeout(close, 180); });
-		}
-		doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && item.classList.contains('is-open')) { close(); btn.focus(); } });
-		doc.addEventListener('click', function (e) { if (!item.contains(e.target)) { close(); } });
-		item.addEventListener('focusout', function (e) { if (!item.contains(e.relatedTarget)) { close(); } });
-	});
-
-	/* ---------- Mobile drawer ---------- */
-	var drawer = $('#pme-drawer');
-	var opener = $('[data-drawer-open]');
-	if (drawer && opener) {
-		var openDrawer = function () {
-			drawer.hidden = false;
-			opener.setAttribute('aria-expanded', 'true');
-			doc.body.classList.add('pme-lock');
-			var first = $('[data-drawer-close]', drawer);
-			first && first.focus();
-		};
-		var closeDrawer = function () {
-			drawer.hidden = true;
-			opener.setAttribute('aria-expanded', 'false');
-			doc.body.classList.remove('pme-lock');
-			opener.focus();
-		};
-		opener.addEventListener('click', openDrawer);
-		$('[data-drawer-close]', drawer).addEventListener('click', closeDrawer);
-		drawer.addEventListener('click', function (e) { if (e.target === drawer) { closeDrawer(); } });
-		drawer.addEventListener('keydown', function (e) {
-			if (e.key === 'Escape') { closeDrawer(); }
-			if (e.key === 'Tab') {
-				var f = $$('a[href], button:not([disabled])', drawer).filter(function (el) { return el.offsetParent !== null; });
-				if (!f.length) { return; }
-				if (e.shiftKey && doc.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
-				else if (!e.shiftKey && doc.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
-			}
-		});
-		$$('.pme-drawer__row button', drawer).forEach(function (b) {
-			b.addEventListener('click', function () {
-				var sub = doc.getElementById(b.getAttribute('aria-controls'));
-				var exp = b.getAttribute('aria-expanded') === 'true';
-				b.setAttribute('aria-expanded', String(!exp));
-				if (sub) { sub.hidden = exp; }
-			});
-		});
-		$$('a', drawer).forEach(function (a) { a.addEventListener('click', function () { if (a.hash && a.pathname === location.pathname) { closeDrawer(); } }); });
-	}
-
-	/* ---------- Quote links: stay on this page when it has a quote form ---------- */
-	var localQuote = doc.getElementById('quote');
-	if (localQuote) {
-		$$('a[href*="/contact/#quote"]').forEach(function (a) { a.setAttribute('href', '#quote'); });
-	}
 
 	/* ---------- Review carousels ---------- */
 	$$('[data-carousel]').forEach(function (c) {
@@ -123,14 +46,14 @@
 
 	/* ---------- "Read more" on clamped reviews ---------- */
 	var addReadMore = function () {
-		$$('.pme-review__text.is-clamped').forEach(function (q) {
+		$$('.pmi-review__text.is-clamped').forEach(function (q) {
 			var p = $('p', q);
 			if (!p || q.dataset.checked) { return; }
 			q.dataset.checked = '1';
 			if (p.scrollHeight - p.clientHeight > 4) {
 				var b = doc.createElement('button');
 				b.type = 'button';
-				b.className = 'pme-review__more';
+				b.className = 'pmi-review__more';
 				b.textContent = 'Read more';
 				b.setAttribute('aria-expanded', 'false');
 				b.addEventListener('click', function () {
@@ -162,16 +85,16 @@
 		});
 	};
 	$$('[data-gallery]').forEach(function (g) {
-		var bar = $('.pme-filter', g);
-		if (bar) { setupFilter(bar, function () { return $$('.pme-gallery__item', g); }); }
+		var bar = $('.pmi-filter', g);
+		if (bar) { setupFilter(bar, function () { return $$('.pmi-gallery__item', g); }); }
 	});
 	var rf = $('[data-review-filter]');
 	var rg = $('[data-review-grid]');
-	if (rf && rg) { setupFilter(rf, function () { return $$('.pme-review', rg); }); }
+	if (rf && rg) { setupFilter(rf, function () { return $$('.pmi-review', rg); }); }
 
 	$$('[data-jump-filter]').forEach(function (a) {
 		a.addEventListener('click', function () {
-			var b = $('#projects .pme-filter [data-filter="' + a.getAttribute('data-jump-filter') + '"]');
+			var b = $('#projects .pmi-filter [data-filter="' + a.getAttribute('data-jump-filter') + '"]');
 			b && b.click();
 		});
 	});
@@ -192,18 +115,18 @@
 			cap.textContent = el.getAttribute('data-lb-caption') || '';
 		};
 		var openLb = function (el) {
-			var review = el.closest('.pme-review');
+			var review = el.closest('.pmi-review');
 			var scope = (review && review.querySelectorAll('[data-lb-src]').length > 1) ? review : (el.closest('[data-gallery]') || doc);
 			list = $$('[data-lb-src]', scope).filter(function (x) { return !x.closest('.is-hidden'); });
 			last = el;
 			show(list.indexOf(el));
 			lb.hidden = false;
-			doc.body.classList.add('pme-lock');
+			doc.body.classList.add('pmi-lock');
 			$('[data-lb-close]', lb).focus();
 		};
 		var closeLb = function () {
 			lb.hidden = true;
-			doc.body.classList.remove('pme-lock');
+			doc.body.classList.remove('pmi-lock');
 			img.src = 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
 			last && last.focus();
 		};
@@ -253,8 +176,8 @@
 				}
 			});
 		}, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-		$$('.pme-reveal').forEach(function (el) { io.observe(el); });
+		$$('.pmi-reveal').forEach(function (el) { io.observe(el); });
 	} else {
-		$$('.pme-reveal').forEach(function (el) { el.classList.add('is-in'); });
+		$$('.pmi-reveal').forEach(function (el) { el.classList.add('is-in'); });
 	}
 })();
