@@ -25,6 +25,8 @@ $a = wp_parse_args(
 		'rating'    => true,
 		'size'      => 'lg',
 		'form'      => 'quote', // Contact Form 7 key from business.php, or false for no banner form.
+		'reviews'     => true,    // Reviews slider straight after the banner.
+		'review_tags' => array(), // Services whose reviews come first.
 	)
 );
 
@@ -88,3 +90,8 @@ if ( $pmi_hero_form ) {
 		</div>
 	</div>
 </section>
+<?php
+if ( $a['reviews'] ) {
+	pmi_part( 'reviews-showcase', array( 'tags' => $a['review_tags'], 'id' => 'reviews' ) );
+}
+

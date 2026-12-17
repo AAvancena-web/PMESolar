@@ -39,6 +39,7 @@ pmi_part(
 		'crumbs'    => array( array( 'label' => __( 'Reviews', 'pme-inner' ) ) ),
 		'primary'   => array( 'label' => __( 'Get My Free Quote', 'pme-inner' ), 'url' => '#pme-quote' ),
 		'secondary' => array( 'label' => __( 'Read reviews on Google', 'pme-inner' ), 'url' => pmi_biz( 'google.reviews_url' ) ),
+		'reviews'   => false, // Shown after the rating band on this page instead.
 	)
 );
 ?>
@@ -70,6 +71,8 @@ pmi_part(
 		</div>
 	</div>
 </section>
+
+<?php pmi_part( 'reviews-showcase', array( 'id' => 'photo-reviews' ) ); ?>
 
 <section class="pmi-section pmi-featured-reviews">
 	<div class="pmi-container">

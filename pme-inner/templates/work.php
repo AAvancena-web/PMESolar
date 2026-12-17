@@ -53,7 +53,6 @@ pmi_part(
 </section>
 
 <?php
-pmi_part( 'reviews-showcase', array( 'tone' => 'tint', 'title' => __( 'What our customers say', 'pme-inner' ) ) );
 pmi_part( 'quote-section', array( 'heading' => __( 'Start your project with PME Solar', 'pme-inner' ) ) );
 
 pmi_shell_close();

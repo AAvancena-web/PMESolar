@@ -881,3 +881,16 @@ a.pmi-contact-card:hover { border-color: var(--orange); box-shadow: var(--shadow
 	.pmi-spot__thumbs button { width: 52px; height: 52px; }
 }
 @media (prefers-reduced-motion: reduce) { .pmi-spot__slide { transition: none; } }
+
+/* Spotlight: dark review panel so it stands out on the white section. */
+.pmi-spot__slide { background: var(--navy-900); }
+.pmi-spot__q p { color: var(--white); }
+.pmi-spot .pmi-review__text .pmi-review__more, .pmi-spot .pmi-review__more { color: var(--orange-2, #F7B267); }
+.pmi-spot__who { border-top-color: rgba(255,255,255,.14); }
+.pmi-spot__who strong { color: var(--white); }
+.pmi-spot__who small { color: rgba(255,255,255,.6); }
+.pmi-spot__who .pmi-review__avatar { background: var(--orange); color: var(--navy-900); }
+.pmi-spot .pmi-review__tags span { background: rgba(255,255,255,.08); color: rgba(255,255,255,.85); }
+.pmi-spot__controls .pmi-round-btn { background: transparent; border-color: rgba(255,255,255,.3); color: var(--white); }
+.pmi-spot__controls .pmi-round-btn--solid { background: var(--orange); border-color: var(--orange); color: var(--navy-900); }
+.pmi-spot__controls .pmi-round-btn:hover { background: var(--white); border-color: var(--white); color: var(--navy-900); }

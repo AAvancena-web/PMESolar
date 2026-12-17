@@ -109,7 +109,6 @@ pmi_part(
 </section>
 
 <?php
-pmi_part( 'reviews-showcase', array( 'tone' => 'tint' ) );
 pmi_part( 'quote-section', array( 'heading' => __( 'Let’s talk about your project', 'pme-inner' ) ) );
 
 pmi_shell_close();

@@ -55,6 +55,8 @@ while ( have_posts() ) :
 			'alt'     => '',
 			'crumbs'  => $crumbs,
 			'size'    => 'md',
+			'reviews'     => $is_service,
+			'review_tags' => $group_data ? $group_data['review_tags'] : array(),
 			'rating'  => $is_service,
 			'primary' => $is_service ? array( 'label' => __( 'Get My Free Quote', 'pme-inner' ), 'url' => '#pme-quote' ) : null,
 			'secondary' => $is_service ? array( 'label' => sprintf( /* translators: %s phone */ __( 'Call %s', 'pme-inner' ), pmi_biz( 'phone' ) ), 'url' => pmi_biz( 'phone_href' ) ) : null,
@@ -104,14 +106,6 @@ while ( have_posts() ) :
 			pmi_part( 'gallery', array( 'items' => $gallery, 'layout' => 'grid', 'id' => 'work' ) );
 			echo pmi_section_cta( array( array( __( 'View Our Projects', 'pme-inner' ), '/our-work/', 'dark' ) ) ) . '</div></section>'; // phpcs:ignore
 		}
-		pmi_part(
-			'reviews-showcase',
-			array(
-				'eyebrow' => __( 'Customer reviews', 'pme-inner' ),
-				'title'   => __( 'What our customers say', 'pme-inner' ),
-				'tags'    => $group_data ? $group_data['review_tags'] : array(),
-			)
-		);
 		pmi_part( 'quote-section' );
 	}
 endwhile;

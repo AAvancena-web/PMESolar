@@ -23,6 +23,7 @@ pmi_part(
 		'img'    => $s['hero_img'],
 		'alt'    => $s['hero_alt'],
 		'crumbs' => array( array( 'label' => $s['nav_label'] ) ),
+		'review_tags' => $s['review_tags'],
 	)
 );
 ?>
@@ -116,15 +117,6 @@ pmi_part(
 </section>
 
 <?php
-pmi_part(
-	'reviews-showcase',
-	array(
-		'eyebrow' => __( 'Customer reviews', 'pme-inner' ),
-		'title'   => __( 'What our customers say', 'pme-inner' ),
-		'tags'    => $s['review_tags'],
-		'tone'    => 'tint',
-	)
-);
 
 pmi_part( 'faq', array( 'faqs' => $s['faqs'] ) );
 

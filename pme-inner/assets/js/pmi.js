@@ -68,7 +68,7 @@
 			timer = setInterval(function () {
 				if (doc.hidden || $('.is-open', slides[cur])) { return; }
 				go(cur + 1);
-			}, 6500);
+			}, 4000);
 		};
 		var pause = function () { hold++; stop(); };
 		var resume = function () { hold = Math.max(0, hold - 1); start(); };

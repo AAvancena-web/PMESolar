@@ -59,6 +59,8 @@ $map_q = rawurlencode( pmi_biz( 'map_query' ) );
 	</div>
 </section>
 
+<?php pmi_part( 'reviews-showcase', array( 'id' => 'reviews' ) ); ?>
+
 <section class="pmi-section">
 	<div class="pmi-container pmi-area">
 		<div class="pmi-area__text pmi-reveal">
@@ -82,7 +84,6 @@ $map_q = rawurlencode( pmi_biz( 'map_query' ) );
 </section>
 
 <?php
-pmi_part( 'reviews-showcase', array( 'tone' => 'tint', 'limit' => 6 ) );
 
 pmi_part(
 	'faq',
