@@ -19,6 +19,7 @@ $a = wp_parse_args(
 		'limit'   => 10,
 		'tone'    => 'light',
 		'id'      => 'reviews',
+		'bare'    => false, // true: only the carousel and buttons (used inside the homepage's own reviews section).
 	)
 );
 
@@ -47,6 +48,7 @@ usort(
 );
 $reviews = pmi_reviews_with_photos( array_slice( $reviews, 0, $a['limit'] ) );
 ?>
+<?php if ( ! $a['bare'] ) : ?>
 <section class="pmi-section pmi-showcase pmi-showcase--<?php echo esc_attr( $a['tone'] ); ?>" id="<?php echo esc_attr( $a['id'] ); ?>">
 	<div class="pmi-container">
 		<header class="pme-head pme-head--center pmi-head pmi-showcase__head pmi-reveal">
@@ -60,6 +62,7 @@ $reviews = pmi_reviews_with_photos( array_slice( $reviews, 0, $a['limit'] ) );
 			</a>
 			<p class="pme-lead"><?php echo esc_html( $a['text'] ); ?></p>
 		</header>
+<?php endif; ?>
 
 		<?php
 		$pmi_widget = trim( (string) pmi_biz( 'google.widget_shortcode' ) );
@@ -89,5 +92,7 @@ $reviews = pmi_reviews_with_photos( array_slice( $reviews, 0, $a['limit'] ) );
 		echo pmi_section_cta( $pmi_cta ); // phpcs:ignore
 		?>
 		<p class="pmi-showcase__note"><?php echo esc_html( sprintf( /* translators: %s date */ __( 'Rating and review count from Google, checked %s. Photos marked “PME installation” are our own job photos of the same type of work.', 'pme-inner' ), pmi_biz( 'google.checked' ) ) ); ?></p>
+<?php if ( ! $a['bare'] ) : ?>
 	</div>
 </section>
+<?php endif; ?>

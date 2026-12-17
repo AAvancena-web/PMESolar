@@ -108,8 +108,15 @@ function pmi_shell_open() {
 
 /** Close the page shell. */
 function pmi_shell_close() {
+	echo '</main>';
+	pmi_lightbox();
+	wp_footer();
+	echo "\n</body>\n</html>\n";
+}
+
+/** Image viewer used by galleries and review photos. */
+function pmi_lightbox() {
 	?>
-</main>
 <div class="pmi-lightbox" data-lightbox hidden role="dialog" aria-modal="true" aria-label="<?php esc_attr_e( 'Image viewer', 'pme-inner' ); ?>">
 	<button class="pmi-lightbox__close" type="button" data-lb-close><?php echo pmi_icon( 'close' ); // phpcs:ignore ?><span class="screen-reader-text"><?php esc_html_e( 'Close', 'pme-inner' ); ?></span></button>
 	<button class="pmi-lightbox__nav pmi-lightbox__nav--prev" type="button" data-lb-prev><?php echo pmi_icon( 'arrow-left' ); // phpcs:ignore ?><span class="screen-reader-text"><?php esc_html_e( 'Previous image', 'pme-inner' ); ?></span></button>
@@ -119,9 +126,6 @@ function pmi_shell_close() {
 	</figure>
 	<button class="pmi-lightbox__nav pmi-lightbox__nav--next" type="button" data-lb-next><?php echo pmi_icon( 'arrow' ); // phpcs:ignore ?><span class="screen-reader-text"><?php esc_html_e( 'Next image', 'pme-inner' ); ?></span></button>
 </div>
-<?php wp_footer(); ?>
-</body>
-</html>
 	<?php
 }
 
@@ -277,3 +281,61 @@ add_action(
 	},
 	2
 );
+
+
+/*
+ * Homepage reviews section: keep the plugin's heading, but replace its summary card and
+ * text-only slider with the photo review carousel used on the inner pages.
+ * If the plugin's markup ever changes so the section can't be found, the homepage is left as it is.
+ */
+function pmi_is_home_reviews() {
+	return is_front_page() && ! is_admin() && apply_filters( 'pmi_home_reviews', true );
+}
+
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		if ( ! pmi_is_home_reviews() ) {
+			return;
+		}
+		wp_enqueue_style( 'pmi-inner', PMI_URI . '/assets/css/pmi.css', array(), PMI_VERSION );
+		wp_enqueue_script( 'pmi-inner', PMI_URI . '/assets/js/pmi.js', array(), PMI_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
+	},
+	20
+);
+
+add_action(
+	'template_redirect',
+	function () {
+		if ( ! pmi_is_home_reviews() || is_feed() || wp_doing_ajax() ) {
+			return;
+		}
+		ob_start( 'pmi_home_reviews_swap' );
+	},
+	1
+);
+
+function pmi_home_reviews_swap( $html ) {
+	if ( ! preg_match( '/<section[^>]*class="[^"]*\bpme-reviews\b[^"]*"[^>]*>/', $html, $m, PREG_OFFSET_CAPTURE ) ) {
+		return $html;
+	}
+	$sec_start = $m[0][1];
+	$grid      = strpos( $html, '<div class="pme-reviews__grid', $sec_start );
+	$sec_end   = strpos( $html, '</section>', $sec_start );
+	if ( false === $grid || false === $sec_end || $grid > $sec_end ) {
+		return $html;
+	}
+	// The grid runs up to the container's closing </div>, just before </section>.
+	$inner     = rtrim( substr( $html, $grid, $sec_end - $grid ) );
+	$container = strrpos( $inner, '</div>' );
+	if ( false === $container ) {
+		return $html;
+	}
+	ob_start();
+	echo '<div class="pmi pmi-home-reviews">';
+	pmi_part( 'reviews-showcase', array( 'bare' => true ) );
+	echo '</div>';
+	pmi_lightbox();
+	$new = ob_get_clean();
+	return substr( $html, 0, $grid ) . $new . substr( $inner, $container ) . substr( $html, $sec_end );
+}

@@ -52,7 +52,7 @@ return array(
 		'services' => array( 'battery' ),
 		'featured' => false,
 		'google_photos' => 1,
-		'photos'   => array(),
+		'photos'   => array( '2026/12/rick-c-1.jpg' ),
 		'text'     => 'Great job! Lovely company to deal with. Very good customer service. Did the job in no time and very helpful. Best price around too 👌',
 	),
 	array(
@@ -70,7 +70,7 @@ return array(
 		'services'      => array( 'solar' ),
 		'featured'      => true,
 		'google_photos' => 2,
-		'photos'        => array(),
+		'photos'        => array( '2026/12/alesha-m-1.jpg', '2026/12/alesha-m-2.jpg' ),
 		'text'          => 'Would highly recommend Marvin and his team. It was a big job! 60 panels! They were very professional, efficient and delivered exactly what we wanted/paid for. Communication was great. Very transparent and I found them to continue that help even after the install was finalised. Questions were answered quickly with a great backing of knowledge and understanding of his products. Thankyou Marvin and your team!',
 	),
 	array(
@@ -79,7 +79,7 @@ return array(
 		'services'      => array(),
 		'featured'      => false,
 		'google_photos' => 3,
-		'photos'        => array(),
+		'photos'        => array( '2026/12/mandy-r-1.jpg' ),
 		'text'          => 'Great work that was super quick and team highly efficient and knowledgeable. Would highly recommend!',
 	),
 	array(
@@ -124,7 +124,7 @@ return array(
 		'services'      => array( 'solar' ),
 		'featured'      => false,
 		'google_photos' => 1,
-		'photos'        => array(),
+		'photos'        => array( '2026/12/caoimhe-y-1.jpg' ),
 		'text'          => 'What a great team. Such a good job, really helpful and made sure I knew how everything was set up. Left everything looking tidy and clean. Thank you for a great job.',
 	),
 	array(
@@ -133,7 +133,7 @@ return array(
 		'services'      => array( 'solar', 'battery' ),
 		'featured'      => true,
 		'google_photos' => 2,
-		'photos'        => array(),
+		'photos'        => array( '2026/12/dave-j-1.jpg', '2026/12/dave-j-2.jpg' ),
 		'text'          => 'Exceptional Service from start to finish. We decided get three quotes for our solar. … After sending our enquiry, Marvin called to set up a time that suited both me and my wife to explain different options to us. … During the install Marvin went through the process step by step and the phone app, setting it up for us and explaining it in depth. … The installation is exceptionally neat and the team tidied up before leaving. … If you require Solar for your home or any other electrical needs, I would highly recommend PME Electrical.',
 	),
 	array(
@@ -142,7 +142,7 @@ return array(
 		'services'      => array( 'inverter', 'repair' ),
 		'featured'      => false,
 		'google_photos' => 1,
-		'photos'        => array(),
+		'photos'        => array( '2026/12/stor-m-1.jpg' ),
 		'text'          => 'Quick, efficient, and friendly service by Marvin. He replaced my inverter and from 1st call to install, only 48 hours. Absolutely recommend Marvin @ PME. I am also going to use Marvin’s expertise for my next home for full solar and battery install at my new home.',
 	),
 	array(
@@ -187,7 +187,7 @@ return array(
 		'services'      => array( 'solar', 'battery' ),
 		'featured'      => true,
 		'google_photos' => 2,
-		'photos'        => array(),
+		'photos'        => array( '2026/12/michael-b-1.jpg', '2026/12/michael-b-2.jpg' ),
 		'text'          => 'Marvin and Natalie were brilliant. From the first contact for quotes right through the guys putting everything together. On time nothing was a problem, answered all our questions and queries. The price for our whole system battery, inverter and panels, best I could find. Would recommend with out a problem. PME crew thankyou so much.',
 	),
 	array(
@@ -214,7 +214,7 @@ return array(
 		'services'      => array( 'solar', 'inverter', 'battery' ),
 		'featured'      => true,
 		'google_photos' => 2,
-		'photos'        => array(),
+		'photos'        => array( '2026/12/benjamin-p-1.jpg', '2026/12/benjamin-p-2.jpg' ),
 		'text'          => 'We would highly recommend PME solar for their professional, efficient, and friendly customer service. From the very beginning, Marvin and Natalie were approachable, knowledgeable, and genuinely committed to ensuring we received a solar solution that best suited our home and requirements. Marvin took the time to design a solar panel system and package specifically suited to our house. He explained the options clearly and thoroughly, ensuring we understood the different solar inverter and battery solutions available. …',
 	),
 	array(
@@ -232,7 +232,7 @@ return array(
 		'services' => array( 'solar' ),
 		'featured' => false,
 		'google_photos' => 1,
-		'photos'   => array(),
+		'photos'   => array( '2026/12/jaano-k-1.jpg' ),
 		'text'     => 'Awesome. Came and fit the 10kw panels, easy and quick job. 2 panel lots fitted on my chosen location on roof, cleaned up at the end of the job. Recommend.',
 	),
 	array(
