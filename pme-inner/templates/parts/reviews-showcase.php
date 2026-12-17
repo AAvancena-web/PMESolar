@@ -91,7 +91,6 @@ $reviews = pmi_reviews_with_photos( array_slice( $reviews, 0, $a['limit'] ) );
 		$pmi_cta[] = array( __( 'View Reviews on Google', 'pme-inner' ), pmi_biz( 'google.reviews_url' ), 'dark' );
 		echo pmi_section_cta( $pmi_cta ); // phpcs:ignore
 		?>
-		<p class="pmi-showcase__note"><?php echo esc_html( sprintf( /* translators: %s date */ __( 'Rating and review count from Google, checked %s. Photos marked “PME installation” are our own job photos of the same type of work.', 'pme-inner' ), pmi_biz( 'google.checked' ) ) ); ?></p>
 <?php if ( ! $a['bare'] ) : ?>
 	</div>
 </section>

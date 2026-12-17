@@ -832,3 +832,18 @@ a.pmi-contact-card:hover { border-color: var(--orange); box-shadow: var(--shadow
 	.pmi-hero__form .pme-form-card__sub { display: none; }
 	.pmi-hero__form textarea { height: 60px; min-height: 60px; }
 }
+
+/* Banner photo more visible (text stays readable). */
+.pmi-hero__media::after, .pmi-hero--form .pmi-hero__media::after { background: linear-gradient(95deg, rgba(6,14,27,.9) 0%, rgba(6,14,27,.74) 38%, rgba(10,22,40,.38) 68%, rgba(10,22,40,.22) 100%), linear-gradient(0deg, rgba(6,14,27,.55) 0%, rgba(6,14,27,0) 35%); }
+@media (max-width: 1100px) { .pmi-hero__media::after, .pmi-hero--form .pmi-hero__media::after { background: linear-gradient(0deg, rgba(6,14,27,.92) 0%, rgba(6,14,27,.72) 55%, rgba(6,14,27,.5) 100%); } }
+
+/* Reviews: equal-height cards, long reviews shortened with "Read more". */
+.pmi-carousel__track { align-items: stretch; }
+.pmi-carousel .pmi-review, .pmi-masonry .pmi-review { height: 100%; }
+.pmi-review__text.is-clamped p { -webkit-line-clamp: 5; min-height: calc(1.65em * 5); }
+.pmi-review__text.is-open p { min-height: 0; }
+.pmi-review__tags { margin-top: auto; }
+.pmi-masonry[data-review-grid] { columns: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+.pmi-masonry[data-review-grid] .pmi-review { margin-bottom: 0; }
+@media (max-width: 1100px) { .pmi-masonry[data-review-grid] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .pmi-masonry[data-review-grid] { grid-template-columns: 1fr; } }

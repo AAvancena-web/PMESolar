@@ -237,6 +237,32 @@ function pmi_site_css() {
 .pme-projects .pme-head--split .pme-lead { order: 2; max-width: 900px; margin: 0 auto clamp(40px, 5vw, 64px); text-align: center; }
 .pme-projects__grid { order: 3; }
 .pme-projects__cta { order: 4; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: clamp(36px, 4vw, 56px); }
+/* Homepage banner: fits on screen at first load (desktop), photo more visible.
+   Tested at 1920x950, 1680x920, 1536x730, 1440x780, 1366x650 and 1280x650. */
+.pme-hero::before { background: linear-gradient(95deg, rgba(6,14,27,.9) 0%, rgba(6,14,27,.74) 38%, rgba(10,22,40,.38) 68%, rgba(10,22,40,.22) 100%), linear-gradient(0deg, rgba(6,14,27,.55) 0%, rgba(6,14,27,0) 35%); }
+@media (max-width: 1099px) { .pme-hero::before { background: linear-gradient(0deg, rgba(6,14,27,.92) 0%, rgba(6,14,27,.72) 55%, rgba(6,14,27,.5) 100%); } }
+@media (min-width: 1100px) {
+	.pme-hero { padding-block: 28px 40px; }
+	.pme-hero__inner { align-items: center; }
+	.pme-hero .pme-eyebrow { margin-bottom: 16px; }
+	.pme-hero__title { font-size: clamp(2.3rem, 3.1vw, 3.6rem); line-height: 1.08; margin-bottom: 16px; }
+	.pme-hero__text { font-size: clamp(15px, 1.05vw, 18px); margin-bottom: 24px; }
+	.pme-hero .pme-btn-row { margin-bottom: 26px; }
+	.pme-hero .pme-form-card { padding: 28px 30px 24px; }
+	.pme-hero .pme-form-card__title { font-size: 1.6rem; margin-bottom: 6px; }
+	.pme-hero .pme-form-card__sub { margin-bottom: 16px; }
+	.pme-hero .pme-field-grid { gap: 10px; }
+	.pme-hero .pme-form input[type="text"], .pme-hero .pme-form input[type="email"], .pme-hero .pme-form input[type="tel"] { height: 48px; padding-top: 0; padding-bottom: 0; }
+	.pme-hero .pme-form textarea { height: 76px; min-height: 76px; }
+	.pme-hero .pme-form input[type="submit"] { height: 52px; padding-top: 0; padding-bottom: 0; }
+}
+@media (min-width: 1100px) and (max-height: 760px) {
+	.pme-hero__title { font-size: clamp(2.1rem, 2.7vw, 2.9rem); }
+	.pme-hero__text { margin-bottom: 20px; }
+	.pme-hero .pme-btn-row { margin-bottom: 20px; }
+	.pme-hero .pme-form-card__sub { display: none; }
+	.pme-hero .pme-form textarea { height: 60px; min-height: 60px; }
+}
 CSS;
 }
 

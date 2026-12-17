@@ -139,7 +139,7 @@ pmi_part(
 
 		<div class="pmi-masonry" data-review-grid>
 			<?php foreach ( $all as $r ) : ?>
-				<?php pmi_part( 'review-card', array( 'review' => $r ) ); ?>
+				<?php pmi_part( 'review-card', array( 'review' => $r, 'clamp' => true ) ); ?>
 			<?php endforeach; ?>
 		</div>
 
