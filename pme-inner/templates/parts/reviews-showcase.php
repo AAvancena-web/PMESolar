@@ -1,6 +1,7 @@
 <?php
 /**
- * Google review showcase: centred rating header + full-width carousel of photo review cards.
+ * Google review showcase: centred rating header + auto-advancing spotlight slider of reviews
+ * with the customer's own photos (one at a time, big photo beside the quote).
  *
  * Args: eyebrow, title, text, tags[], limit, tone (light|tint), id.
  *
@@ -23,30 +24,18 @@ $a = wp_parse_args(
 	)
 );
 
-// Reviews for this context, topped up with featured ones so the carousel is never thin.
-$reviews = $a['tags'] ? pmi_reviews( array( 'tags' => $a['tags'] ) ) : pmi_reviews( array( 'featured' => true ) );
-$reviews = array_merge( $reviews, pmi_reviews( array( 'featured' => true ) ), pmi_reviews() );
-$seen    = array();
-$reviews = array_values(
-	array_filter(
-		$reviews,
-		function ( $r ) use ( &$seen ) {
-			if ( isset( $seen[ $r['name'] ] ) ) {
-				return false;
-			}
-			$seen[ $r['name'] ] = true;
-			return true;
+// Spotlight slider: reviews that have the customer's own photos, ones about this service first.
+$with_photos = array_values( array_filter( pmi_reviews(), 'pmi_review_photos' ) );
+if ( $a['tags'] ) {
+	usort(
+		$with_photos,
+		function ( $x, $y ) use ( $a ) {
+			return (int) (bool) array_intersect( $y['services'], $a['tags'] ) - (int) (bool) array_intersect( $x['services'], $a['tags'] );
 		}
-	)
-);
-// Reviews with a customer photo go first.
-usort(
-	$reviews,
-	function ( $x, $y ) {
-		return (int) (bool) pmi_review_photos( $y ) - (int) (bool) pmi_review_photos( $x );
-	}
-);
-$reviews = pmi_reviews_with_photos( array_slice( $reviews, 0, $a['limit'] ) );
+	);
+}
+$reviews = array_slice( $with_photos, 0, $a['limit'] );
+$labels  = pmi_category_labels();
 ?>
 <?php if ( ! $a['bare'] ) : ?>
 <section class="pmi-section pmi-showcase pmi-showcase--<?php echo esc_attr( $a['tone'] ); ?>" id="<?php echo esc_attr( $a['id'] ); ?>">
@@ -70,17 +59,56 @@ $reviews = pmi_reviews_with_photos( array_slice( $reviews, 0, $a['limit'] ) );
 			?>
 			<div class="pmi-showcase__widget"><?php echo do_shortcode( $pmi_widget ); // phpcs:ignore ?></div>
 		<?php else : ?>
-		<div class="pmi-carousel" data-carousel>
-			<button type="button" class="pmi-round-btn pmi-carousel__arrow pmi-carousel__arrow--prev" data-prev><?php echo pmi_icon( 'arrow-left' ); // phpcs:ignore ?><span class="screen-reader-text"><?php esc_html_e( 'Previous reviews', 'pme-inner' ); ?></span></button>
-			<div class="pmi-carousel__track" data-track tabindex="0" aria-label="<?php esc_attr_e( 'Customer reviews', 'pme-inner' ); ?>">
-				<?php foreach ( $reviews as $review ) : ?>
-					<?php pmi_part( 'review-card', array( 'review' => $review, 'clamp' => true, 'with_photo' => true, 'class' => 'pmi-carousel__slide' ) ); ?>
+		<div class="pmi-spot pmi-reveal" data-spot aria-roledescription="carousel" aria-label="<?php esc_attr_e( 'Customer reviews with photos', 'pme-inner' ); ?>">
+			<div class="pmi-spot__stage">
+				<?php foreach ( $reviews as $i => $r ) : ?>
+					<?php $photos = pmi_review_photos( $r ); ?>
+					<article class="pmi-spot__slide<?php echo 0 === $i ? ' is-active' : ''; ?>" data-slide aria-roledescription="slide" aria-label="<?php echo esc_attr( sprintf( /* translators: 1 number 2 total */ __( '%1$d of %2$d', 'pme-inner' ), $i + 1, count( $reviews ) ) ); ?>"<?php echo 0 === $i ? '' : ' aria-hidden="true"'; ?>>
+						<div class="pmi-spot__media">
+							<button type="button" class="pmi-spot__main" data-spot-main data-lb-src="<?php echo esc_url( pmi_upload_url( $photos[0] ) ); ?>" data-lb-caption="<?php echo esc_attr( __( 'Customer photo', 'pme-inner' ) . ' · ' . $r['name'] ); ?>">
+								<?php echo pmi_img( $photos[0], sprintf( /* translators: %s name */ __( 'Installation photo shared by %s', 'pme-inner' ), $r['name'] ), array( 'size' => 'large', 'sizes' => '(max-width: 900px) 100vw, 55vw', 'eager' => 0 === $i ) ); // phpcs:ignore ?>
+							</button>
+							<span class="pmi-review__media-label is-customer"><?php echo pmi_icon( 'camera' ); // phpcs:ignore ?><?php esc_html_e( 'Customer photo', 'pme-inner' ); ?></span>
+							<?php if ( count( $photos ) > 1 ) : ?>
+								<div class="pmi-spot__thumbs">
+									<?php foreach ( $photos as $k => $ph ) : ?>
+										<button type="button" class="<?php echo 0 === $k ? 'is-on' : ''; ?>" data-spot-thumb="<?php echo esc_url( pmi_upload_url( $ph ) ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %d number */ __( 'Show photo %d', 'pme-inner' ), $k + 1 ) ); ?>"><?php echo pmi_img( $ph, '', array( 'size' => 'thumbnail' ) ); // phpcs:ignore ?></button>
+									<?php endforeach; ?>
+								</div>
+								<?php foreach ( array_slice( $photos, 1 ) as $ph ) : ?>
+									<button type="button" hidden data-lb-src="<?php echo esc_url( pmi_upload_url( $ph ) ); ?>" data-lb-caption="<?php echo esc_attr( __( 'Customer photo', 'pme-inner' ) . ' · ' . $r['name'] ); ?>"></button>
+								<?php endforeach; ?>
+							<?php endif; ?>
+						</div>
+						<div class="pmi-spot__text">
+							<span class="pmi-spot__quote" aria-hidden="true"><?php echo pmi_icon( 'quote' ); // phpcs:ignore ?></span>
+							<?php echo pmi_stars(); // phpcs:ignore ?>
+							<blockquote class="pmi-review__text pmi-spot__q is-clamped"><p><?php echo esc_html( $r['text'] ); ?></p></blockquote>
+							<?php if ( $r['services'] ) : ?>
+								<div class="pmi-review__tags">
+									<?php foreach ( array_slice( $r['services'], 0, 2 ) as $tag ) : ?>
+										<span><?php echo esc_html( isset( $labels[ $tag ] ) ? $labels[ $tag ] : $tag ); ?></span>
+									<?php endforeach; ?>
+								</div>
+							<?php endif; ?>
+							<footer class="pmi-spot__who">
+								<span class="pmi-review__avatar" aria-hidden="true"><?php echo esc_html( mb_strtoupper( mb_substr( $r['name'], 0, 1 ) ) ); ?></span>
+								<span><strong><?php echo esc_html( $r['name'] ); ?></strong><small><?php echo esc_html( pmi_review_date( $r['date'] ) ); ?> · <?php esc_html_e( 'Google review', 'pme-inner' ); ?></small></span>
+							</footer>
+						</div>
+					</article>
+				<?php endforeach; ?>
+				<div class="pmi-spot__controls">
+				<button type="button" class="pmi-round-btn" data-spot-prev><?php echo pmi_icon( 'arrow-left' ); // phpcs:ignore ?><span class="screen-reader-text"><?php esc_html_e( 'Previous review', 'pme-inner' ); ?></span></button>
+				<button type="button" class="pmi-round-btn pmi-round-btn--solid" data-spot-next><?php echo pmi_icon( 'arrow' ); // phpcs:ignore ?><span class="screen-reader-text"><?php esc_html_e( 'Next review', 'pme-inner' ); ?></span></button>
+			</div>
+			</div>
+			<div class="pmi-spot__dots" role="group" aria-label="<?php esc_attr_e( 'Choose a review', 'pme-inner' ); ?>">
+				<?php foreach ( $reviews as $i => $r ) : ?>
+					<button type="button" class="<?php echo 0 === $i ? 'is-on' : ''; ?>" data-spot-dot="<?php echo (int) $i; ?>"><span class="screen-reader-text"><?php echo esc_html( sprintf( /* translators: %d number */ __( 'Review %d', 'pme-inner' ), $i + 1 ) ); ?></span></button>
 				<?php endforeach; ?>
 			</div>
-			<button type="button" class="pmi-round-btn pmi-round-btn--solid pmi-carousel__arrow pmi-carousel__arrow--next" data-next><?php echo pmi_icon( 'arrow' ); // phpcs:ignore ?><span class="screen-reader-text"><?php esc_html_e( 'Next reviews', 'pme-inner' ); ?></span></button>
-			<div class="pmi-carousel__progress" aria-hidden="true"><span data-progress></span></div>
 		</div>
-
 		<?php endif; ?>
 
 		<?php
