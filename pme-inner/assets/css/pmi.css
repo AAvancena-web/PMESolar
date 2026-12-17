@@ -762,3 +762,46 @@ a.pmi-contact-card:hover { border-color: var(--orange); box-shadow: var(--shadow
 .pmi-fallback-header nav { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; }
 .pmi-fallback-header a { color: #0B1628; text-decoration: none; font-weight: 600; font-size: .95rem; }
 .pmi-fallback-header__phone { padding: 10px 18px; border-radius: 999px; background: #F18D26; }
+
+/* ==========================================================================
+   Homepage-style section headings, trust row and CTAs (v1.1)
+   Headings, eyebrows, buttons and the hero trust row use the homepage
+   plugin's own classes (.pme-head, .pme-eyebrow, .pme-title, .pme-lead,
+   .pme-btn, .pme-hero__trust). These rules only fit them into the inner pages.
+   ========================================================================== */
+
+/* Full-width sections: title on one full row, centred. Then content, then CTA. */
+.pmi .pmi-head--center { max-width: none; margin-left: auto; margin-right: auto; margin-bottom: clamp(40px, 5vw, 64px); text-align: center; }
+.pmi .pmi-head--center .pme-lead { max-width: 900px; margin-left: auto; margin-right: auto; }
+.pmi .pmi-head .pme-title { margin-top: 0; }
+.pmi .pmi-head .pme-lead { margin-bottom: 0; }
+
+/* Content beside an image: left aligned. */
+.pmi .pmi-head--left { margin-bottom: 24px; text-align: left; }
+.pmi .pmi-head--left .pme-title { font-size: clamp(2rem, 3.4vw, 3rem); }
+
+/* CTA row after the section's content. */
+.pmi-section-cta { justify-content: center; margin-top: clamp(36px, 4vw, 56px); }
+.pmi-split__actions, .pmi-faq__help, .pmi-ratingband__actions, .pmi-ctaband__actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+
+/* Dark sections. */
+.pmi-process .pme-title, .pmi-founder .pme-title { color: var(--white); }
+.pmi-process .pme-lead, .pmi-founder .pme-lead { color: rgba(255,255,255,.72); }
+
+/* Reviews showcase: centred heading with the Google rating under the title. */
+.pmi-showcase__head { max-width: none; }
+.pmi-showcase__head .pmi-showcase__rating { margin: 0 auto 16px; }
+
+/* Our Work: service counts centred under the heading. */
+.pmi-work-intro__grid { display: flex; justify-content: center; margin-bottom: 40px; }
+.pmi-work-intro__counts { justify-content: center; }
+
+/* Hero: homepage eyebrow, buttons and trust row. */
+.pmi-hero .pme-eyebrow--dark { margin-bottom: 22px; }
+.pmi-hero__title.pme-hero__title { color: var(--white); }
+.pmi-hero__actions.pme-btn-row { margin: 0; }
+.pmi-hero__trust { margin-top: 36px; }
+.pmi-hero__trust a.pme-rating { text-decoration: none; color: inherit; }
+@media (max-width: 575px) {
+	.pmi-section-cta .pme-btn, .pmi-hero__actions .pme-btn { width: 100%; justify-content: center; }
+}

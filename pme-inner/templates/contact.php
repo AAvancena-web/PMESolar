@@ -62,8 +62,7 @@ $map_q = rawurlencode( pmi_biz( 'map_query' ) );
 <section class="pmi-section">
 	<div class="pmi-container pmi-area">
 		<div class="pmi-area__text pmi-reveal">
-			<p class="pmi-eyebrow"><?php esc_html_e( 'Service area', 'pme-inner' ); ?></p>
-			<h2 class="pmi-h2"><?php esc_html_e( 'Servicing Perth and surrounds', 'pme-inner' ); ?></h2>
+			<?php echo pmi_head( array( 'eyebrow' => __( 'Service area', 'pme-inner' ), 'title' => __( 'Servicing Perth and surrounds', 'pme-inner' ), 'align' => 'left' ) ); // phpcs:ignore ?>
 			<p><?php echo esc_html( sprintf( /* translators: %s area */ __( 'We look after residential and commercial customers across %s. Not sure if we cover your suburb? Give us a call and ask.', 'pme-inner' ), pmi_biz( 'service_area' ) ) ); ?></p>
 			<ul class="pmi-area__list">
 				<?php foreach ( pmi_biz( 'service_area_list' ) as $area ) : ?>
@@ -72,9 +71,9 @@ $map_q = rawurlencode( pmi_biz( 'map_query' ) );
 			</ul>
 			<address class="pmi-area__address">
 				<strong><?php pmi_e( 'legal_name' ); ?></strong><br>
-				<?php pmi_e( 'address' ); ?>
+				<a href="<?php echo esc_url( pmi_biz( 'maps_url' ) ); ?>" target="_blank" rel="noopener"><?php pmi_e( 'address' ); ?></a>
 			</address>
-			<a class="pmi-link" href="https://www.google.com/maps/search/?api=1&amp;query=<?php echo esc_attr( $map_q ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Get directions', 'pme-inner' ); ?><?php echo pmi_icon( 'external' ); // phpcs:ignore ?></a>
+			<a class="pmi-link" href="<?php echo esc_url( pmi_biz( 'maps_url' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Get directions', 'pme-inner' ); ?><?php echo pmi_icon( 'external' ); // phpcs:ignore ?></a>
 		</div>
 		<div class="pmi-area__map pmi-reveal">
 			<iframe title="<?php esc_attr_e( 'Map showing the PME Solar location', 'pme-inner' ); ?>" src="https://maps.google.com/maps?q=<?php echo esc_attr( $map_q ); ?>&amp;z=10&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>

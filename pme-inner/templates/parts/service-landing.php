@@ -22,19 +22,15 @@ pmi_part(
 		'lead'   => $s['lead'],
 		'img'    => $s['hero_img'],
 		'alt'    => $s['hero_alt'],
-		'chips'  => $s['chips'],
 		'crumbs' => array( array( 'label' => $s['nav_label'] ) ),
 	)
 );
-
-pmi_part( 'trust-strip' );
 ?>
 
 <section class="pmi-section pmi-split">
 	<div class="pmi-container pmi-split__layout">
 		<div class="pmi-split__text pmi-reveal">
-			<p class="pmi-eyebrow"><?php echo esc_html( $s['eyebrow'] ); ?></p>
-			<h2 class="pmi-h2"><?php echo esc_html( $s['intro']['heading'] ); ?></h2>
+			<?php echo pmi_head( array( 'eyebrow' => $s['eyebrow'], 'title' => $s['intro']['heading'], 'align' => 'left' ) ); // phpcs:ignore ?>
 			<?php foreach ( $s['intro']['body'] as $para ) : ?>
 				<p><?php echo esc_html( $para ); ?></p>
 			<?php endforeach; ?>
@@ -46,8 +42,8 @@ pmi_part( 'trust-strip' );
 				</ul>
 			<?php endif; ?>
 			<div class="pmi-split__actions">
-				<?php echo pmi_button( __( 'Get a Free Quote', 'pme-inner' ), '#pme-quote', 'primary' ); // phpcs:ignore ?>
-				<?php echo pmi_button( __( 'View Our Projects', 'pme-inner' ), '/our-work/', 'link' ); // phpcs:ignore ?>
+				<?php echo pmi_button( __( 'Get My Free Quote', 'pme-inner' ), '#pme-quote', 'primary' ); // phpcs:ignore ?>
+				<?php echo pmi_button( __( 'View Our Projects', 'pme-inner' ), '/our-work/', 'dark' ); // phpcs:ignore ?>
 			</div>
 		</div>
 		<figure class="pmi-split__media pmi-reveal">
@@ -58,10 +54,7 @@ pmi_part( 'trust-strip' );
 
 <section class="pmi-section pmi-section--tint">
 	<div class="pmi-container">
-		<div class="pmi-section-head pmi-reveal">
-			<p class="pmi-eyebrow"><?php esc_html_e( 'Benefits', 'pme-inner' ); ?></p>
-			<h2 class="pmi-h2"><?php echo esc_html( $s['benefits_heading'] ); ?></h2>
-		</div>
+		<?php echo pmi_head( array( 'eyebrow' => __( 'Benefits', 'pme-inner' ), 'title' => $s['benefits_heading'] ) ); // phpcs:ignore ?>
 		<ul class="pmi-features">
 			<?php foreach ( $s['benefits'] as $i => $b ) : ?>
 				<li class="pmi-feature pmi-reveal" style="--d:<?php echo (int) $i; ?>">
@@ -76,13 +69,7 @@ pmi_part( 'trust-strip' );
 
 <section class="pmi-section">
 	<div class="pmi-container">
-		<div class="pmi-section-head pmi-section-head--split pmi-reveal">
-			<div>
-				<p class="pmi-eyebrow"><?php esc_html_e( 'What we offer', 'pme-inner' ); ?></p>
-				<h2 class="pmi-h2"><?php echo esc_html( $s['offer_heading'] ); ?></h2>
-			</div>
-			<?php if ( $s['offer_lead'] ) : ?><p class="pmi-muted"><?php echo esc_html( $s['offer_lead'] ); ?></p><?php endif; ?>
-		</div>
+		<?php echo pmi_head( array( 'eyebrow' => __( 'What we offer', 'pme-inner' ), 'title' => $s['offer_heading'], 'lead' => $s['offer_lead'] ) ); // phpcs:ignore ?>
 		<div class="pmi-offers pmi-offers--<?php echo count( $s['offers'] ) > 4 ? 'many' : 'few'; ?>">
 			<?php foreach ( $s['offers'] as $i => $o ) : ?>
 				<?php $tag = ! empty( $o['url'] ) ? 'a' : 'div'; ?>
@@ -105,6 +92,7 @@ pmi_part( 'trust-strip' );
 				</ul>
 			</div>
 		<?php endif; ?>
+		<?php echo pmi_section_cta( array( array( __( 'Get My Free Quote', 'pme-inner' ), '#pme-quote', 'primary' ), array( sprintf( /* translators: %s phone */ __( 'Call %s', 'pme-inner' ), pmi_biz( 'phone' ) ), pmi_biz( 'phone_href' ), 'dark', 'phone' ) ) ); // phpcs:ignore ?>
 	</div>
 </section>
 
@@ -121,14 +109,9 @@ pmi_part(
 
 <section class="pmi-section">
 	<div class="pmi-container">
-		<div class="pmi-section-head pmi-section-head--split pmi-reveal">
-			<div>
-				<p class="pmi-eyebrow"><?php esc_html_e( 'Our work', 'pme-inner' ); ?></p>
-				<h2 class="pmi-h2"><?php esc_html_e( 'Real jobs by the PME team', 'pme-inner' ); ?></h2>
-			</div>
-			<?php echo pmi_button( __( 'View Our Projects', 'pme-inner' ), '/our-work/', 'ghost' ); // phpcs:ignore ?>
-		</div>
+		<?php echo pmi_head( array( 'eyebrow' => __( 'Our work', 'pme-inner' ), 'title' => __( 'Real jobs by the PME team', 'pme-inner' ) ) ); // phpcs:ignore ?>
 		<?php pmi_part( 'gallery', array( 'items' => $photos, 'layout' => 'grid', 'id' => 'work' ) ); ?>
+		<?php echo pmi_section_cta( array( array( __( 'View Our Projects', 'pme-inner' ), '/our-work/', 'dark' ) ) ); // phpcs:ignore ?>
 	</div>
 </section>
 

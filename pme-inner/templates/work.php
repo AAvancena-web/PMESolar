@@ -36,12 +36,8 @@ pmi_part(
 
 <section class="pmi-section pmi-work-intro">
 	<div class="pmi-container">
+		<?php echo pmi_head( array( 'eyebrow' => __( 'Project portfolio', 'pme-inner' ), 'title' => __( 'Workmanship you can see', 'pme-inner' ), 'lead' => __( 'Neat panel layouts, tidy cable runs and clearly labelled switchgear. Browse by service, then tap a photo to see it full size.', 'pme-inner' ) ) ); // phpcs:ignore ?>
 		<div class="pmi-work-intro__grid">
-			<div class="pmi-reveal">
-				<p class="pmi-eyebrow"><?php esc_html_e( 'Project portfolio', 'pme-inner' ); ?></p>
-				<h2 class="pmi-h2"><?php esc_html_e( 'Workmanship you can see', 'pme-inner' ); ?></h2>
-				<p class="pmi-muted"><?php esc_html_e( 'Neat panel layouts, tidy cable runs and clearly labelled switchgear. Browse by service, then tap a photo to see it full size.', 'pme-inner' ); ?></p>
-			</div>
 			<ul class="pmi-work-intro__counts pmi-reveal">
 				<?php foreach ( $counts as $key => $n ) : ?>
 					<?php if ( $n ) : ?>
@@ -52,6 +48,7 @@ pmi_part(
 		</div>
 
 		<?php pmi_part( 'gallery', array( 'items' => $projects, 'filter' => true, 'layout' => 'masonry', 'id' => 'projects' ) ); ?>
+		<?php echo pmi_section_cta( array( array( __( 'Start Your Project', 'pme-inner' ), '#pme-quote', 'primary' ), array( __( 'Read Customer Reviews', 'pme-inner' ), '/reviews/', 'dark' ) ) ); // phpcs:ignore ?>
 	</div>
 </section>
 

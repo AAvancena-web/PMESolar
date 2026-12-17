@@ -16,13 +16,7 @@ if ( ! $a['steps'] ) {
 ?>
 <section class="pmi-section pmi-process">
 	<div class="pmi-container">
-		<div class="pmi-section-head pmi-section-head--split pmi-reveal">
-			<div>
-				<p class="pmi-eyebrow pmi-eyebrow--light"><?php echo esc_html( $a['eyebrow'] ); ?></p>
-				<h2 class="pmi-h2"><?php echo esc_html( $a['heading'] ); ?></h2>
-			</div>
-			<?php if ( $a['text'] ) : ?><p><?php echo esc_html( $a['text'] ); ?></p><?php endif; ?>
-		</div>
+		<?php echo pmi_head( array( 'eyebrow' => $a['eyebrow'], 'title' => $a['heading'], 'lead' => $a['text'] ) ); // phpcs:ignore ?>
 		<ol class="pmi-steps pmi-steps--<?php echo (int) count( $a['steps'] ); ?>">
 			<?php foreach ( $a['steps'] as $i => $step ) : ?>
 				<li class="pmi-step pmi-reveal" style="--d:<?php echo (int) $i; ?>">
@@ -32,5 +26,6 @@ if ( ! $a['steps'] ) {
 				</li>
 			<?php endforeach; ?>
 		</ol>
+		<?php echo pmi_section_cta( array( array( __( 'Get My Free Quote', 'pme-inner' ), '#pme-quote', 'primary' ), array( sprintf( /* translators: %s phone */ __( 'Call %s', 'pme-inner' ), pmi_biz( 'phone' ) ), pmi_biz( 'phone_href' ), 'light', 'phone' ) ) ); // phpcs:ignore ?>
 	</div>
 </section>

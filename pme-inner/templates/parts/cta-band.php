@@ -26,7 +26,7 @@ $a = wp_parse_args(
 				<h2 class="pmi-h2"><?php echo esc_html( $a['heading'] ); ?></h2>
 				<p><?php echo esc_html( $a['text'] ); ?></p>
 				<div class="pmi-ctaband__actions">
-					<?php echo pmi_button( __( 'Get a Free Quote', 'pme-inner' ), '#pme-quote', 'primary' ); // phpcs:ignore ?>
+					<?php echo pmi_button( __( 'Get My Free Quote', 'pme-inner' ), '#pme-quote', 'primary' ); // phpcs:ignore ?>
 					<?php echo pmi_button( sprintf( /* translators: %s phone */ __( 'Call %s', 'pme-inner' ), pmi_biz( 'phone' ) ), pmi_biz( 'phone_href' ), 'outline-light' ); // phpcs:ignore ?>
 				</div>
 			</div>

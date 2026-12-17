@@ -56,14 +56,11 @@ while ( have_posts() ) :
 			'crumbs'  => $crumbs,
 			'size'    => 'md',
 			'rating'  => $is_service,
-			'primary' => $is_service ? array( 'label' => __( 'Get a Free Quote', 'pme-inner' ), 'url' => '#pme-quote' ) : null,
+			'primary' => $is_service ? array( 'label' => __( 'Get My Free Quote', 'pme-inner' ), 'url' => '#pme-quote' ) : null,
 			'secondary' => $is_service ? array( 'label' => sprintf( /* translators: %s phone */ __( 'Call %s', 'pme-inner' ), pmi_biz( 'phone' ) ), 'url' => pmi_biz( 'phone_href' ) ) : null,
 		)
 	);
 
-	if ( $is_service ) {
-		pmi_part( 'trust-strip' );
-	}
 	?>
 
 	<section class="pmi-section pmi-page">
@@ -82,7 +79,7 @@ while ( have_posts() ) :
 						<h2 class="pmi-h4"><?php esc_html_e( 'Get a free quote', 'pme-inner' ); ?></h2>
 						<p><?php esc_html_e( 'Talk to a licensed electrician about your job today.', 'pme-inner' ); ?></p>
 						<?php echo pmi_button( pmi_biz( 'phone' ), pmi_biz( 'phone_href' ), 'primary', 'phone' ); // phpcs:ignore ?>
-						<?php echo pmi_button( __( 'Send an enquiry', 'pme-inner' ), '#pme-quote', 'ghost' ); // phpcs:ignore ?>
+						<?php echo pmi_button( __( 'Get My Free Quote', 'pme-inner' ), '#pme-quote', 'dark' ); // phpcs:ignore ?>
 						<a class="pmi-aside-card__rating" href="<?php echo esc_url( home_url( '/reviews/' ) ); ?>"><?php echo pmi_icon( 'google' ); // phpcs:ignore ?><strong><?php pmi_e( 'google.rating' ); ?></strong><?php echo pmi_stars( false ); // phpcs:ignore ?><small><?php echo esc_html( pmi_biz( 'google.count' ) ); ?> <?php esc_html_e( 'reviews', 'pme-inner' ); ?></small></a>
 					</div>
 					<nav class="pmi-aside-nav" aria-label="<?php echo esc_attr( $group['label'] ); ?>">
@@ -103,9 +100,9 @@ while ( have_posts() ) :
 	if ( $is_service ) {
 		$gallery = pmi_projects( $group_data ? $group_data['gallery'] : 'solar', 3 );
 		if ( $gallery ) {
-			echo '<section class="pmi-section pmi-section--tint"><div class="pmi-container"><div class="pmi-section-head pmi-section-head--split pmi-reveal"><div><p class="pmi-eyebrow">' . esc_html__( 'Our work', 'pme-inner' ) . '</p><h2 class="pmi-h2">' . esc_html__( 'Real jobs by the PME team', 'pme-inner' ) . '</h2></div>' . pmi_button( __( 'View Our Projects', 'pme-inner' ), '/our-work/', 'ghost' ) . '</div>'; // phpcs:ignore
+			echo '<section class="pmi-section pmi-section--tint"><div class="pmi-container">' . pmi_head( array( 'eyebrow' => __( 'Our work', 'pme-inner' ), 'title' => __( 'Real jobs by the PME team', 'pme-inner' ) ) ); // phpcs:ignore
 			pmi_part( 'gallery', array( 'items' => $gallery, 'layout' => 'grid', 'id' => 'work' ) );
-			echo '</div></section>';
+			echo pmi_section_cta( array( array( __( 'View Our Projects', 'pme-inner' ), '/our-work/', 'dark' ) ) ) . '</div></section>'; // phpcs:ignore
 		}
 		pmi_part(
 			'reviews-showcase',

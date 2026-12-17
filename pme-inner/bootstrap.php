@@ -25,7 +25,7 @@ if ( defined( 'PMI_VERSION' ) ) {
 	return;
 }
 
-define( 'PMI_VERSION', '1.0.5' );
+define( 'PMI_VERSION', '1.0.4' );
 define( 'PMI_DIR', __DIR__ );
 define( 'PMI_URI', get_stylesheet_directory_uri() . '/' . basename( __DIR__ ) );
 

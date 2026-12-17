@@ -140,6 +140,30 @@ function pmi_img( $path, $alt = '', $args = array() ) {
 function pmi_button( $label, $url, $variant = 'primary', $icon = 'arrow', $extra = '' ) {
 	$is_tel = 0 === strpos( $url, 'tel:' );
 	$icon   = $is_tel && 'arrow' === $icon ? 'phone' : $icon;
+
+	// Use the homepage plugin's own button so every CTA on the site looks the same:
+	// orange primary, navy dark (on light backgrounds), white light (on dark backgrounds).
+	$map = array(
+		'primary'       => 'primary',
+		'dark'          => 'dark',
+		'ghost'         => 'dark',
+		'link'          => 'dark',
+		'outline'       => 'dark',
+		'light'         => 'light',
+		'outline-light' => 'light',
+	);
+	if ( function_exists( 'pme_button' ) && ! $extra ) {
+		ob_start();
+		pme_button( $label, pmi_url( $url ), isset( $map[ $variant ] ) ? $map[ $variant ] : 'primary', in_array( $icon, array( 'arrow', 'phone' ), true ) ? $icon : 'arrow' );
+		$html = trim( ob_get_clean() );
+		if ( $html ) {
+			if ( preg_match( '#^https?://#', $url ) && false === strpos( $url, wp_parse_url( home_url(), PHP_URL_HOST ) ) ) {
+				$html = preg_replace( '/^<a /', '<a target="_blank" rel="noopener" ', $html );
+			}
+			return $html;
+		}
+	}
+
 	return sprintf(
 		'<a class="pmi-btn pmi-btn--%1$s %5$s" href="%2$s"><span>%3$s</span>%4$s</a>',
 		esc_attr( $variant ),
@@ -148,6 +172,91 @@ function pmi_button( $label, $url, $variant = 'primary', $icon = 'arrow', $extra
 		$icon ? '<span class="pmi-btn__icon" aria-hidden="true">' . pmi_icon( $icon ) . '</span>' : '',
 		esc_attr( $extra )
 	);
+}
+
+/** Title Case, keeping short joining words lower case (matches the homepage headings). */
+function pmi_title_case( $text ) {
+	$small = array( 'a', 'an', 'and', 'as', 'at', 'but', 'by', 'for', 'from', 'in', 'into', 'of', 'on', 'or', 'the', 'to', 'with', 'your', 'our' );
+	$words = explode( ' ', $text );
+	foreach ( $words as $i => $w ) {
+		$lower = strtolower( $w );
+		if ( $i > 0 && in_array( $lower, $small, true ) ) {
+			continue;
+		}
+		$words[ $i ] = preg_replace_callback( '/^([^\p{L}]*)(\p{Ll})/u', function ( $m ) { return $m[1] . mb_strtoupper( $m[2] ); }, $w );
+	}
+	return implode( ' ', $words );
+}
+
+/**
+ * Heading in the homepage style: Title Case with the last words in the orange gradient.
+ * Pass a title that already contains <em> to choose the highlighted words yourself.
+ */
+function pmi_highlight( $title ) {
+	if ( false !== strpos( $title, '<em>' ) ) {
+		return $title;
+	}
+	$words = explode( ' ', pmi_title_case( trim( $title ) ) );
+	$n     = count( $words ) >= 4 ? 2 : 1;
+	if ( count( $words ) < 2 ) {
+		return esc_html( $title );
+	}
+	$tail = array_splice( $words, -$n );
+	return esc_html( implode( ' ', $words ) ) . ' <em>' . esc_html( implode( ' ', $tail ) ) . '</em>';
+}
+
+/**
+ * Section heading using the homepage plugin's classes.
+ * Full-width sections: centred, one full row. Content beside an image: align left.
+ *
+ * Args: eyebrow, title, lead, align (center|left), tag (h2|h3).
+ */
+function pmi_head( $args ) {
+	$a = wp_parse_args( $args, array( 'eyebrow' => '', 'title' => '', 'lead' => '', 'align' => 'center', 'tag' => 'h2', 'class' => '' ) );
+	$out  = '<div class="pme-head' . ( 'center' === $a['align'] ? ' pme-head--center' : '' ) . ' pmi-head pmi-head--' . esc_attr( $a['align'] ) . ' pmi-reveal ' . esc_attr( $a['class'] ) . '">';
+	if ( $a['eyebrow'] ) {
+		$out .= '<span class="pme-eyebrow"><span class="pme-eyebrow__icon">' . pmi_icon( 'bolt' ) . '</span>' . esc_html( $a['eyebrow'] ) . '</span>';
+	}
+	$out .= '<' . $a['tag'] . ' class="pme-title">' . wp_kses( pmi_highlight( $a['title'] ), array( 'em' => array(), 'br' => array() ) ) . '</' . $a['tag'] . '>';
+	if ( $a['lead'] ) {
+		$out .= '<p class="pme-lead">' . esc_html( $a['lead'] ) . '</p>';
+	}
+	return $out . '</div>';
+}
+
+/** CTA row placed after a full-width section's content. Each button: array( label, url, variant, icon ). */
+function pmi_section_cta( $buttons ) {
+	$out = '<div class="pme-btn-row pmi-section-cta pmi-reveal">';
+	foreach ( $buttons as $b ) {
+		$out .= pmi_button( $b[0], $b[1], isset( $b[2] ) ? $b[2] : 'primary', isset( $b[3] ) ? $b[3] : 'arrow' );
+	}
+	return $out . '</div>';
+}
+
+/** The homepage hero's trust row (Google rating plus licence and accreditation). */
+function pmi_hero_trust() {
+	$shield = '<svg class="pme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>';
+	ob_start();
+	?>
+	<div class="pme-hero__trust pmi-hero__trust">
+		<a class="pme-rating" href="<?php echo esc_url( home_url( '/reviews/' ) ); ?>">
+			<span class="pme-rating__g"><?php echo pmi_icon( 'google' ); // phpcs:ignore ?></span>
+			<span class="pme-rating__text">
+				<span><strong><?php esc_html_e( 'Excellent', 'pme-inner' ); ?></strong> <?php echo function_exists( 'pme_stars' ) ? pme_stars() : pmi_stars(); // phpcs:ignore ?></span>
+				<?php echo esc_html( sprintf( /* translators: %s count */ __( 'Based on %s Google reviews', 'pme-inner' ), pmi_biz( 'google.count' ) ) ); ?>
+			</span>
+		</a>
+		<div class="pme-hero__badge">
+			<span class="pme-hero__badge-icon"><?php echo $shield; // phpcs:ignore ?></span>
+			<span><strong><?php esc_html_e( 'Licensed and Insured', 'pme-inner' ); ?></strong><?php echo esc_html( sprintf( /* translators: %s licence */ __( 'Electrical Contractor %s', 'pme-inner' ), pmi_biz( 'licence' ) ) ); ?></span>
+		</div>
+		<div class="pme-hero__badge">
+			<span class="pme-hero__badge-icon"><?php echo pmi_icon( 'badge' ); // phpcs:ignore ?></span>
+			<span><strong><?php esc_html_e( 'Accredited Installers', 'pme-inner' ); ?></strong><?php pmi_e( 'accreditation' ); ?></span>
+		</div>
+	</div>
+	<?php
+	return ob_get_clean();
 }
 
 /** Five filled stars. */

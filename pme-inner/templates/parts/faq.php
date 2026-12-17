@@ -25,9 +25,7 @@ pmi_register_faqs( $a['faqs'] );
 <section class="pmi-section pmi-faq" id="faqs">
 	<div class="pmi-container pmi-faq__layout">
 		<div class="pmi-faq__intro pmi-reveal">
-			<p class="pmi-eyebrow"><?php esc_html_e( 'FAQs', 'pme-inner' ); ?></p>
-			<h2 class="pmi-h2"><?php echo esc_html( $a['heading'] ); ?></h2>
-			<p class="pmi-muted"><?php echo esc_html( $a['text'] ); ?></p>
+			<?php echo pmi_head( array( 'eyebrow' => __( 'FAQs', 'pme-inner' ), 'title' => $a['heading'], 'lead' => $a['text'], 'align' => 'left' ) ); // phpcs:ignore ?>
 			<div class="pmi-faq__help">
 				<?php echo pmi_button( __( 'Speak With Our Team', 'pme-inner' ), pmi_biz( 'phone_href' ), 'dark', 'phone' ); // phpcs:ignore ?>
 			</div>

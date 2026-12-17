@@ -49,16 +49,16 @@ $reviews = pmi_reviews_with_photos( array_slice( $reviews, 0, $a['limit'] ) );
 ?>
 <section class="pmi-section pmi-showcase pmi-showcase--<?php echo esc_attr( $a['tone'] ); ?>" id="<?php echo esc_attr( $a['id'] ); ?>">
 	<div class="pmi-container">
-		<header class="pmi-showcase__head pmi-reveal">
-			<p class="pmi-eyebrow"><?php echo esc_html( $a['eyebrow'] ); ?></p>
-			<h2 class="pmi-h2"><?php echo esc_html( $a['title'] ); ?></h2>
+		<header class="pme-head pme-head--center pmi-head pmi-showcase__head pmi-reveal">
+			<?php if ( $a['eyebrow'] ) : ?><span class="pme-eyebrow"><span class="pme-eyebrow__icon"><?php echo pmi_icon( 'bolt' ); // phpcs:ignore ?></span><?php echo esc_html( $a['eyebrow'] ); ?></span><?php endif; ?>
+			<h2 class="pme-title"><?php echo wp_kses( pmi_highlight( $a['title'] ), array( 'em' => array() ) ); ?></h2>
 			<a class="pmi-showcase__rating" href="<?php echo esc_url( pmi_biz( 'google.reviews_url' ) ); ?>" target="_blank" rel="noopener">
 				<span class="pmi-showcase__google"><?php echo pmi_icon( 'google' ); // phpcs:ignore ?>Google</span>
 				<?php echo pmi_stars(); // phpcs:ignore ?>
 				<strong><?php pmi_e( 'google.rating' ); ?></strong>
 				<span><?php echo esc_html( sprintf( /* translators: %s count */ __( '(%s reviews)', 'pme-inner' ), pmi_biz( 'google.count' ) ) ); ?></span>
 			</a>
-			<p class="pmi-muted"><?php echo esc_html( $a['text'] ); ?></p>
+			<p class="pme-lead"><?php echo esc_html( $a['text'] ); ?></p>
 		</header>
 
 		<?php
@@ -80,12 +80,14 @@ $reviews = pmi_reviews_with_photos( array_slice( $reviews, 0, $a['limit'] ) );
 
 		<?php endif; ?>
 
-		<div class="pmi-showcase__foot pmi-reveal">
-			<?php echo pmi_button( __( 'View all Google reviews', 'pme-inner' ), pmi_biz( 'google.reviews_url' ), 'ghost', 'external', 'pmi-btn--google' ); // phpcs:ignore ?>
-			<?php if ( ! is_page( 'reviews' ) ) : ?>
-				<?php echo pmi_button( __( 'Read Customer Reviews', 'pme-inner' ), '/reviews/', 'link' ); // phpcs:ignore ?>
-			<?php endif; ?>
-		</div>
+		<?php
+		$pmi_cta = array();
+		if ( ! is_page( 'reviews' ) ) {
+			$pmi_cta[] = array( __( 'Read All Reviews', 'pme-inner' ), '/reviews/', 'primary' );
+		}
+		$pmi_cta[] = array( __( 'View Reviews on Google', 'pme-inner' ), pmi_biz( 'google.reviews_url' ), 'dark' );
+		echo pmi_section_cta( $pmi_cta ); // phpcs:ignore
+		?>
 		<p class="pmi-showcase__note"><?php echo esc_html( sprintf( /* translators: %s date */ __( 'Rating and review count from Google, checked %s. Photos marked “PME installation” are our own job photos of the same type of work.', 'pme-inner' ), pmi_biz( 'google.checked' ) ) ); ?></p>
 	</div>
 </section>

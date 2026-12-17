@@ -37,7 +37,7 @@ pmi_part(
 		'img'       => '2025/09/Solar.png',
 		'alt'       => __( 'Two-storey Perth home with solar panels installed by PME Solar', 'pme-inner' ),
 		'crumbs'    => array( array( 'label' => __( 'Reviews', 'pme-inner' ) ) ),
-		'primary'   => array( 'label' => __( 'Get a Free Quote', 'pme-inner' ), 'url' => '#pme-quote' ),
+		'primary'   => array( 'label' => __( 'Get My Free Quote', 'pme-inner' ), 'url' => '#pme-quote' ),
 		'secondary' => array( 'label' => __( 'Read reviews on Google', 'pme-inner' ), 'url' => pmi_biz( 'google.reviews_url' ) ),
 	)
 );
@@ -64,7 +64,7 @@ pmi_part(
 				<p class="pmi-muted"><?php echo esc_html( sprintf( /* translators: %s date */ __( 'Every review on this page was left by a customer on our Google Business Profile. Rating and count checked %s.', 'pme-inner' ), pmi_biz( 'google.checked' ) ) ); ?></p>
 				<div class="pmi-ratingband__actions">
 					<?php echo pmi_button( __( 'Read all reviews on Google', 'pme-inner' ), pmi_biz( 'google.reviews_url' ), 'dark', 'external' ); // phpcs:ignore ?>
-					<?php echo pmi_button( __( 'Leave a review', 'pme-inner' ), pmi_biz( 'google.write_url' ), 'link', 'arrow' ); // phpcs:ignore ?>
+					<?php echo pmi_button( __( 'Leave a review', 'pme-inner' ), pmi_biz( 'google.write_url' ), 'primary', 'arrow' ); // phpcs:ignore ?>
 				</div>
 			</div>
 		</div>
@@ -73,10 +73,7 @@ pmi_part(
 
 <section class="pmi-section pmi-featured-reviews">
 	<div class="pmi-container">
-		<div class="pmi-section-head pmi-reveal">
-			<p class="pmi-eyebrow"><?php esc_html_e( 'Featured', 'pme-inner' ); ?></p>
-			<h2 class="pmi-h2"><?php esc_html_e( 'Customer stories', 'pme-inner' ); ?></h2>
-		</div>
+		<?php echo pmi_head( array( 'eyebrow' => __( 'Featured', 'pme-inner' ), 'title' => __( 'Customer stories', 'pme-inner' ) ) ); // phpcs:ignore ?>
 		<div class="pmi-stories">
 			<?php foreach ( $featured as $i => $r ) : ?>
 				<figure class="pmi-story pmi-reveal<?php echo 0 === $i ? ' pmi-story--lead' : ''; ?>" style="--d:<?php echo (int) $i; ?>">
@@ -95,13 +92,7 @@ pmi_part(
 
 <section class="pmi-section pmi-section--tint">
 	<div class="pmi-container">
-		<div class="pmi-section-head pmi-section-head--split pmi-reveal">
-			<div>
-				<p class="pmi-eyebrow"><?php esc_html_e( 'Photo gallery', 'pme-inner' ); ?></p>
-				<h2 class="pmi-h2"><?php esc_html_e( 'The work behind the reviews', 'pme-inner' ); ?></h2>
-			</div>
-			<p class="pmi-muted"><?php esc_html_e( 'Photos shared by our customers alongside installations completed by the PME team. Tap any photo to see it larger.', 'pme-inner' ); ?></p>
-		</div>
+		<?php echo pmi_head( array( 'eyebrow' => __( 'Photo gallery', 'pme-inner' ), 'title' => __( 'The work behind the reviews', 'pme-inner' ), 'lead' => __( 'Photos shared by our customers alongside installations completed by the PME team. Tap any photo to see it larger.', 'pme-inner' ) ) ); // phpcs:ignore ?>
 		<?php
 		// Customer photos from reviews first, then PME's own job photos.
 		$main_cat = array( 'ev' => 'ev', 'battery' => 'battery', 'electrical' => 'electrical', 'repair' => 'electrical', 'inverter' => 'solar', 'hotwater' => 'solar', 'solar' => 'solar' );
@@ -128,19 +119,14 @@ pmi_part(
 			}
 		}
 		pmi_part( 'gallery', array( 'items' => array_merge( $customer, pmi_projects() ), 'filter' => true, 'layout' => 'masonry', 'id' => 'photos' ) );
+		echo pmi_section_cta( array( array( __( 'View Our Projects', 'pme-inner' ), '/our-work/', 'dark' ) ) ); // phpcs:ignore
 		?>
 	</div>
 </section>
 
 <section class="pmi-section" id="all-reviews">
 	<div class="pmi-container">
-		<div class="pmi-section-head pmi-section-head--split pmi-reveal">
-			<div>
-				<p class="pmi-eyebrow"><?php esc_html_e( 'In their words', 'pme-inner' ); ?></p>
-				<h2 class="pmi-h2"><?php esc_html_e( 'What customers say', 'pme-inner' ); ?></h2>
-			</div>
-			<p class="pmi-muted"><?php echo esc_html( sprintf( /* translators: 1 shown 2 total */ __( 'Showing %1$d recent reviews. Some longer reviews are shortened (…); read them in full, along with all %2$s reviews, on Google.', 'pme-inner' ), count( $all ), pmi_biz( 'google.count' ) ) ); ?></p>
-		</div>
+		<?php echo pmi_head( array( 'eyebrow' => __( 'In their words', 'pme-inner' ), 'title' => __( 'What customers say', 'pme-inner' ), 'lead' => sprintf( /* translators: 1 shown 2 total */ __( 'Showing %1$d recent reviews. Some longer reviews are shortened (…); read them in full, along with all %2$s reviews, on Google.', 'pme-inner' ), count( $all ), pmi_biz( 'google.count' ) ) ) ); // phpcs:ignore ?>
 
 		<div class="pmi-filter" role="group" aria-label="<?php esc_attr_e( 'Filter reviews by service', 'pme-inner' ); ?>" data-review-filter>
 			<button type="button" class="is-active" aria-pressed="true" data-filter="all"><?php esc_html_e( 'All', 'pme-inner' ); ?> <span><?php echo count( $all ); ?></span></button>
@@ -157,9 +143,7 @@ pmi_part(
 			<?php endforeach; ?>
 		</div>
 
-		<div class="pmi-center pmi-reveal">
-			<?php echo pmi_button( sprintf( /* translators: %s count */ __( 'Read all %s reviews on Google', 'pme-inner' ), pmi_biz( 'google.count' ) ), pmi_biz( 'google.reviews_url' ), 'dark', 'external' ); // phpcs:ignore ?>
-		</div>
+		<?php echo pmi_section_cta( array( array( __( 'Get My Free Quote', 'pme-inner' ), '#pme-quote', 'primary' ), array( sprintf( /* translators: %s count */ __( 'Read All %s Reviews on Google', 'pme-inner' ), pmi_biz( 'google.count' ) ), pmi_biz( 'google.reviews_url' ), 'dark' ) ) ); // phpcs:ignore ?>
 	</div>
 </section>
 

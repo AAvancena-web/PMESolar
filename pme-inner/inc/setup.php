@@ -210,6 +210,19 @@ function pmi_site_css() {
 
 /* Top bar text in white. */
 .pme-topbar, .pme-topbar__item, a.pme-topbar__item, .pme-topbar__social a { color: #fff; }
+/* Brand logos: label on its own row above the moving logos, logos in full colour. */
+.pme-brands__inner { flex-direction: column; align-items: stretch; gap: 28px; }
+.pme-brands__label { max-width: none; margin: 0; text-align: center; }
+.pme-marquee { width: 100%; }
+.pme-marquee__group img, .pme-marquee__group img:hover { filter: none; opacity: 1; }
+
+/* Homepage "Recent Work" section: heading centred on one full row, then the projects, then the button. */
+.pme-projects > .pme-container { display: flex; flex-direction: column; }
+.pme-projects .pme-head--split, .pme-projects .pme-head--split > div:not(.pme-head) { display: contents; }
+.pme-projects .pme-head--split > .pme-head { order: 1; margin: 0; text-align: center; }
+.pme-projects .pme-head--split .pme-lead { order: 2; max-width: 900px; margin: 0 auto clamp(40px, 5vw, 64px); text-align: center; }
+.pme-projects__grid { order: 3; }
+.pme-projects__cta { order: 4; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: clamp(36px, 4vw, 56px); }
 CSS;
 }
 

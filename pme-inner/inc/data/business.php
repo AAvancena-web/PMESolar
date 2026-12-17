@@ -28,6 +28,7 @@ return array(
 	'region'        => 'WA',
 	'postcode'      => '6207',
 	'address'       => '109 Cowcher View, North Dandalup WA 6207',
+	'maps_url'      => 'https://www.google.com/maps/place/Power+Motive+Electrical%2F+PME+Solar/@-32.0390553,115.6318916,10z/data=!3m1!4b1!4m6!3m5!1s0x2a3283334cdfdbab:0xf3eabc6bbb95e1e6!8m2!3d-32.0400639!4d115.9615356!16s%2Fg%2F11dxg7b3ny',
 	'map_query'     => '109 Cowcher View, North Dandalup WA 6207',
 
 	// The website says 9am–5pm; Google currently shows opening at 8:30am. Make these match.
