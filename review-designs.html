@@ -385,8 +385,13 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => { if (!lb.classList.contains('on')) return; if (e.key === 'Escape') lb.classList.remove('on'); });
 
 o2(0);
-window.addEventListener('load', () => setupMore(document));
-document.fonts && document.fonts.ready.then(() => setupMore(document));
+// Run after layout (and again once fonts load or the window resizes), so cut-off reviews are detected reliably.
+const runMore = () => requestAnimationFrame(() => setupMore(document));
+runMore();
+setTimeout(runMore, 400);
+window.addEventListener('load', runMore);
+window.addEventListener('resize', runMore);
+document.fonts && document.fonts.ready.then(runMore);
 </script>
 </body>
 </html>
