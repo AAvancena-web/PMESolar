@@ -231,7 +231,7 @@ section.opt.dark .option-label strong{color:#fff}
 	<div class="container">
 		<div class="option-label"><b>OPTION 3</b><span><strong>Photo wall.</strong> The photos lead, with a short quote over each. Strongest visual proof of real installs; tap a photo to read the full review.</span></div>
 		<div class="head" data-head></div>
-		<div class="o3" id="o3"></div>
+		<div class="o3" id="o3grid"></div>
 		<div data-cta data-dark></div>
 	</div>
 </section>
@@ -240,7 +240,7 @@ section.opt.dark .option-label strong{color:#fff}
 	<div class="container">
 		<div class="option-label"><b>OPTION 4</b><span><strong>Bento grid.</strong> Google score tile, one featured photo review and smaller photo cards. Lots of variety in one screen; good as a homepage section.</span></div>
 		<div class="head" data-head></div>
-		<div class="o4" id="o4"></div>
+		<div class="o4" id="o4grid"></div>
 		<div data-cta></div>
 	</div>
 </section>
@@ -250,7 +250,7 @@ section.opt.dark .option-label strong{color:#fff}
 		<div class="option-label"><b>OPTION 5</b><span><strong>Filterable list.</strong> Photo beside each review, two per row, with service filters. Best for the Reviews page, where people want to find reviews about their job type.</span></div>
 		<div class="head" data-head></div>
 		<div class="o5-filter" id="o5filter"></div>
-		<div class="o5" id="o5"></div>
+		<div class="o5" id="o5grid"></div>
 		<div data-cta></div>
 	</div>
 </section>
@@ -323,7 +323,7 @@ document.getElementById('o2').addEventListener('click', e => {
 
 // Option 3: one tile per photo
 const tiles = []; R.forEach((r, i) => r.photos.forEach((p, k) => tiles.push({ r, i, p, k })));
-document.getElementById('o3').innerHTML = tiles.map((t, n) => `
+document.getElementById('o3grid').innerHTML = tiles.map((t, n) => `
 	<button class="o3-tile${[0, 5, 9].includes(n) ? ' tall' : ''}" data-open="${t.i}" data-photo="${t.k}">
 		<img src="${IMG[t.p]}" alt="Installation photo shared by ${esc(t.r.name)}" loading="lazy">
 		<span class="photo-badge">${CAM}Customer photo</span>
@@ -333,7 +333,7 @@ document.getElementById('o3').innerHTML = tiles.map((t, n) => `
 // Option 4
 const big = R.find(r => r.name.startsWith('Alesha')) || R[0];
 const smalls = R.filter(r => r !== big).slice(0, 6);
-document.getElementById('o4').innerHTML = `
+document.getElementById('o4grid').innerHTML = `
 	<div class="o4-score">${G.replace('class="g"', 'class="g" style="width:36px;height:36px"')}<span class="num">5.0</span>${stars()}<p><strong style="color:#fff">Excellent</strong><br>Based on 129 Google reviews from Perth homeowners and businesses.</p><a class="btn btn--primary" href="#">Leave a Review</a></div>
 	<article class="o4-big"><img src="${IMG[big.photos[1] || big.photos[0]]}" alt="Installation photo shared by ${esc(big.name)}"><span class="photo-badge" style="z-index:1">${CAM}Customer photo</span><div class="inner">${stars()}<blockquote class="clamp">${esc(big.text)}</blockquote>${who(big)}</div></article>
 	${smalls.map(r => `<article class="o4-small"><button class="ph" data-open="${R.indexOf(r)}"><img src="${IMG[r.photos[0]]}" alt="Installation photo shared by ${esc(r.name)}" loading="lazy">${r.photos.length > 1 ? `<span class="photo-count">+${r.photos.length - 1}</span>` : ''}</button><div class="tx">${stars()}${text(r)}${who(r)}</div></article>`).join('')}`;
@@ -342,7 +342,7 @@ document.getElementById('o4').innerHTML = `
 const cats = {};
 R.forEach(r => r.tags.forEach(t => cats[t] = (cats[t] || 0) + 1));
 document.getElementById('o5filter').innerHTML = `<button class="on" data-f="all">All <span>${R.length}</span></button>` + Object.entries(cats).map(([c, n]) => `<button data-f="${c}">${c} <span>${n}</span></button>`).join('');
-document.getElementById('o5').innerHTML = R.map((r, i) => `
+document.getElementById('o5grid').innerHTML = R.map((r, i) => `
 	<article class="o5-card" data-tags="${r.tags.join('|')}">
 		<button class="o5-ph" data-open="${i}"><img src="${IMG[r.photos[0]]}" alt="Installation photo shared by ${esc(r.name)}" loading="lazy"><span class="photo-badge">${CAM}Customer photo</span>${r.photos.length > 1 ? `<span class="photo-count">+${r.photos.length - 1}</span>` : ''}</button>
 		<div class="o5-tx"><div class="o5-top">${who(r)}${G}</div>${stars()}${text(r)}${tags(r)}</div>
