@@ -31,7 +31,7 @@ Loader in `functions.php`:
 ```php
 // PME Inner Pages: redesigned inner pages (pme-inner folder in this theme).
 if ( ! defined( 'PMI_VERSION' ) && file_exists( get_stylesheet_directory() . '/pme-inner/inc/setup.php' ) ) {
-	define( 'PMI_VERSION', '1.1.0' );
+	define( 'PMI_VERSION', '1.1.1' );
 	define( 'PMI_DIR', get_stylesheet_directory() . '/pme-inner' );
 	define( 'PMI_URI', get_stylesheet_directory_uri() . '/pme-inner' );
 	require_once PMI_DIR . '/inc/helpers.php';
