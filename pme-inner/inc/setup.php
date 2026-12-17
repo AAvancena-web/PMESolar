@@ -310,12 +310,22 @@ add_action(
 		if ( ! pmi_is_home_reviews() || is_feed() || wp_doing_ajax() ) {
 			return;
 		}
+		// Build the carousel now: PHP doesn't allow output buffering inside the buffer callback.
+		ob_start();
+		echo '<div class="pmi pmi-home-reviews">';
+		pmi_part( 'reviews-showcase', array( 'bare' => true ) );
+		echo '</div>';
+		pmi_lightbox();
+		$GLOBALS['pmi_home_reviews_html'] = ob_get_clean();
 		ob_start( 'pmi_home_reviews_swap' );
 	},
 	1
 );
 
 function pmi_home_reviews_swap( $html ) {
+	if ( ! is_string( $html ) || '' === $html ) {
+		return $html;
+	}
 	if ( ! preg_match( '/<section[^>]*class="[^"]*\bpme-reviews\b[^"]*"[^>]*>/', $html, $m, PREG_OFFSET_CAPTURE ) ) {
 		return $html;
 	}
@@ -331,11 +341,9 @@ function pmi_home_reviews_swap( $html ) {
 	if ( false === $container ) {
 		return $html;
 	}
-	ob_start();
-	echo '<div class="pmi pmi-home-reviews">';
-	pmi_part( 'reviews-showcase', array( 'bare' => true ) );
-	echo '</div>';
-	pmi_lightbox();
-	$new = ob_get_clean();
+	$new = isset( $GLOBALS['pmi_home_reviews_html'] ) ? $GLOBALS['pmi_home_reviews_html'] : '';
+	if ( '' === $new ) {
+		return $html;
+	}
 	return substr( $html, 0, $grid ) . $new . substr( $inner, $container ) . substr( $html, $sec_end );
 }
