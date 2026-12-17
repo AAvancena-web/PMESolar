@@ -141,11 +141,20 @@ add_action(
 			return;
 		}
 		wp_enqueue_style( 'pmi-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap', array(), null );
-		// Added after the homepage plugin removes other stylesheets from the homepage.
-		wp_enqueue_style( 'pmi-inner', PMI_URI . '/assets/css/pmi.css', array( 'pme-home' ), PMI_VERSION );
 		wp_enqueue_script( 'pmi-inner', PMI_URI . '/assets/js/pmi.js', array(), PMI_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 	},
-	PHP_INT_MAX
+	20
+);
+
+// The homepage plugin removes other stylesheets from the homepage, so print ours directly.
+add_action(
+	'wp_head',
+	function () {
+		if ( pmi_is_home_reviews() ) {
+			printf( "<link rel='stylesheet' id='pmi-inner-css' href='%s' media='all' />\n", esc_url( PMI_URI . '/assets/css/pmi.css?ver=' . PMI_VERSION ) );
+		}
+	},
+	99
 );
 
 add_action(
@@ -299,11 +308,20 @@ add_action(
 		if ( ! pmi_is_home_reviews() ) {
 			return;
 		}
-		// Added after the homepage plugin removes other stylesheets from the homepage.
-		wp_enqueue_style( 'pmi-inner', PMI_URI . '/assets/css/pmi.css', array( 'pme-home' ), PMI_VERSION );
 		wp_enqueue_script( 'pmi-inner', PMI_URI . '/assets/js/pmi.js', array(), PMI_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 	},
-	PHP_INT_MAX
+	20
+);
+
+// The homepage plugin removes other stylesheets from the homepage, so print ours directly.
+add_action(
+	'wp_head',
+	function () {
+		if ( pmi_is_home_reviews() ) {
+			printf( "<link rel='stylesheet' id='pmi-inner-css' href='%s' media='all' />\n", esc_url( PMI_URI . '/assets/css/pmi.css?ver=' . PMI_VERSION ) );
+		}
+	},
+	99
 );
 
 add_action(
